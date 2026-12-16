@@ -1,0 +1,164 @@
+
+/* ==========================================
+   MEDICONNECT - ADMIN ADD PATIENT
+   Admin shell from PatientList
+   Form design from RegisterPatient
+========================================== */
+
+@import './DoctorList.css';
+@import './RegisterPatient.css';
+
+/* ==========================================
+   ADD PATIENT PAGE
+========================================== */
+
+.add-patient-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.add-patient-page .admin-main {
+  min-width: 0;
+}
+
+.add-patient-content {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-top: 30px;
+  padding-bottom: 38px;
+}
+
+/* ==========================================
+   BREADCRUMB
+========================================== */
+
+.add-patient-page .admin-breadcrumb strong {
+  color: #3987f6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.add-patient-content .rp-page-heading {
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.add-patient-content .rp-page-heading h1 {
+  line-height: 1.3;
+}
+
+.add-patient-content .rp-page-heading p {
+  max-width: 650px;
+}
+
+/* ==========================================
+   REGISTRATION PROGRESS
+========================================== */
+
+.add-patient-content .rp-progress-card {
+  width: 100%;
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.add-patient-content .rp-form {
+  width: 100%;
+}
+
+.add-patient-content .rp-form-section {
+  width: 100%;
+}
+
+.add-patient-content .rp-fields-grid {
+  width: 100%;
+}
+
+.add-patient-content .rp-field {
+  width: 100%;
+}
+
+.add-patient-content .rp-input-wrap input,
+.add-patient-content .rp-input-wrap select {
+  color: #263548;
+}
+
+.add-patient-content .rp-input-wrap input::placeholder {
+  color: #a5afbd;
+}
+
+.add-patient-content .rp-input-wrap select:invalid {
+  color: #64748b;
+}
+
+/* Keep form buttons consistent */
+.add-patient-content .rp-submit-btn {
+  font-family: Arial, sans-serif;
+}
+
+.add-patient-content .rp-toggle-password,
+.add-patient-content .rp-remove-image {
+  cursor: pointer;
+}
+
+/* ==========================================
+   BOTTOM INFORMATION
+========================================== */
+
+.add-patient-content .rp-bottom-info {
+  width: 100%;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.add-patient-page .admin-footer {
+  width: 100%;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 950px) {
+  .add-patient-content {
+    padding-top: 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .add-patient-content {
+    padding-top: 22px;
+    padding-bottom: 28px;
+  }
+
+  .add-patient-content .rp-page-heading {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .add-patient-content {
+    padding-top: 18px;
+  }
+
+  .add-patient-content .rp-section-heading {
+    flex-wrap: wrap;
+  }
+
+  .add-patient-content .rp-required-note,
+  .add-patient-content .rp-optional-tag {
+    margin-left: auto;
+  }
+
+  .add-patient-content .rp-progress-card {
+    align-items: center;
+  }
+}

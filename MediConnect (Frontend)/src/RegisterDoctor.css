@@ -1,0 +1,113 @@
+
+/* ==========================================
+   MEDICONNECT - DOCTOR REGISTRATION
+   Reuse Patient Registration Design
+========================================== */
+
+@import './RegisterPatient.css';
+
+/* ==========================================
+   PROFESSIONAL INFORMATION
+========================================== */
+
+.professional-section-icon {
+  background: #f0edff;
+  color: #8065d8;
+}
+
+/* Full width fields */
+.rp-full-width {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================
+   ABOUT ME TEXTAREA
+========================================== */
+
+.rp-textarea-wrap {
+  width: 100%;
+  min-height: 135px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  background: #f8fafd;
+  border: 1px solid #e5ebf3;
+  border-radius: 9px;
+  transition: 0.25s;
+}
+
+.rp-textarea-wrap > svg {
+  color: #9aa9bc;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: 0.25s;
+}
+
+.rp-textarea-wrap:focus-within {
+  background: #ffffff;
+  border-color: #3987f6;
+  box-shadow: 0 0 0 3px rgba(57, 135, 246, 0.09);
+}
+
+.rp-textarea-wrap:focus-within > svg {
+  color: #3987f6;
+}
+
+.rp-textarea-wrap textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 105px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263548;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.rp-textarea-wrap textarea::placeholder {
+  color: #a5afbd;
+}
+
+.rp-textarea-wrap textarea:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.rp-field-hint {
+  display: block;
+  margin-top: 8px;
+  color: #9aa6b7;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   DEPARTMENT ERROR
+========================================== */
+
+.rd-department-error {
+  margin: 8px 0 0;
+  color: #e45d68;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 520px) {
+  .rp-textarea-wrap {
+    min-height: 125px;
+    padding: 11px;
+  }
+
+  .rp-textarea-wrap textarea {
+    min-height: 100px;
+    font-size: 10px;
+  }
+}

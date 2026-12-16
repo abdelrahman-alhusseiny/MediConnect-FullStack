@@ -1,0 +1,8 @@
+/*
+  PatientList uses the exact same visual design as DoctorList.
+  Keeping one shared stylesheet ensures both pages stay identical.
+*/
+
+@import './DoctorList.css';
+
+/* Patient page keeps the same Doctor Management layout and styling. */

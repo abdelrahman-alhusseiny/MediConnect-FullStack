@@ -1,0 +1,959 @@
+
+@import './PatientList.css';
+
+/* ==========================================
+   PATIENT DETAILS - PAGE FOUNDATION
+========================================== */
+
+.patient-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  min-width: 0;
+}
+
+.patient-details-admin-page {
+  background: #f4f7fb;
+  color: #263548;
+}
+
+.patient-details-admin-page .admin-content {
+  padding-top: 30px;
+  padding-bottom: 35px;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.pd-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 2px;
+}
+
+.pd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  margin-bottom: 12px;
+  color: #3987f6;
+  background: #eaf2ff;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pd-page-heading h1 {
+  margin: 0 0 8px;
+  color: #263548;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.pd-page-heading p {
+  max-width: 650px;
+  margin: 0;
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.pd-back-button {
+  min-height: 41px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  color: #526176;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.pd-back-button:hover {
+  color: #3987f6;
+  border-color: #cbdcf5;
+  background: #f8fafd;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.pd-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   PATIENT OVERVIEW
+========================================== */
+
+.pd-overview-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px rgba(35, 55, 80, 0.045);
+}
+
+.pd-overview-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #3987f6, #76b3ff);
+}
+
+.pd-overview-top {
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 27px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.pd-overview-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #718096;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.pd-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20b486;
+  box-shadow: 0 0 0 4px #e6f8f1;
+}
+
+.pd-record-id {
+  color: #9aa6b7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.pd-overview-body {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 25px;
+  align-items: center;
+  padding: 27px;
+}
+
+.pd-avatar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pd-avatar-frame {
+  width: 126px;
+  height: 126px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf2ff;
+  border: 5px solid #f4f7fb;
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px #e5edf8;
+}
+
+.pd-patient-avatar {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.pd-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3987f6;
+  background: linear-gradient(145deg, #eaf2ff, #dceaff);
+}
+
+.pd-delete-image-button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: #d65c65;
+  background: #fff3f3;
+  border: 1px solid #f7dfe1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pd-delete-image-button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #e45d68;
+  border-color: #e45d68;
+}
+
+.pd-delete-image-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pd-overview-info {
+  min-width: 0;
+}
+
+.pd-profile-caption {
+  display: block;
+  margin-bottom: 8px;
+  color: #3987f6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.pd-overview-info h2 {
+  margin: 0 0 13px;
+  color: #263548;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.pd-profile-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 23px;
+  margin-bottom: 18px;
+}
+
+.pd-profile-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #718096;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.pd-profile-meta svg {
+  flex-shrink: 0;
+  color: #3987f6;
+}
+
+.pd-overview-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.pd-status-badge,
+.pd-id-badge {
+  min-height: 29px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pd-status-badge > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.pd-status-badge.active {
+  color: #159b72;
+  background: #e6f8f1;
+}
+
+.pd-status-badge.active > span {
+  background: #20b486;
+}
+
+.pd-status-badge.locked {
+  color: #d65c65;
+  background: #fff0f1;
+}
+
+.pd-status-badge.locked > span {
+  background: #e45d68;
+}
+
+.pd-id-badge {
+  color: #718096;
+  background: #f3f6fa;
+}
+
+.pd-id-badge svg {
+  color: #8290a3;
+}
+
+.pd-inline-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pd-inline-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pd-inline-message.error {
+  color: #d04444;
+}
+
+.pd-inline-message.success {
+  color: #16845c;
+}
+
+.pd-overview-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f9fbfe;
+  border-top: 1px solid #edf1f6;
+}
+
+.pd-overview-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 24px;
+  min-width: 0;
+}
+
+.pd-overview-footer > div + div {
+  border-left: 1px solid #e8edf4;
+}
+
+.pd-overview-footer span {
+  color: #9aa6b7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.pd-overview-footer strong {
+  color: #526176;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pd-overview-footer strong.text-active,
+.pd-account-item strong.text-active {
+  color: #159b72;
+}
+
+.pd-overview-footer strong.text-locked,
+.pd-account-item strong.text-locked {
+  color: #d65c65;
+}
+
+/* ==========================================
+   INFORMATION SECTION CARDS
+========================================== */
+
+.pd-section-card {
+  padding: 25px 27px 27px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 15px;
+  box-shadow: 0 4px 17px rgba(35, 55, 80, 0.035);
+}
+
+/* Icon on the left, text directly beside it */
+
+.pd-section-heading {
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 20px;
+  margin-bottom: 21px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.pd-section-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.pd-section-icon.blue {
+  color: #3987f6;
+  background: #eaf2ff;
+}
+
+.pd-section-icon.purple {
+  color: #8a72d6;
+  background: #f1edff;
+}
+
+.pd-section-heading > div:last-child {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.pd-section-heading > div:last-child > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #9aa6b7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pd-section-heading h2 {
+  margin: 0 0 5px;
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.pd-section-heading p {
+  margin: 0;
+  color: #8290a3;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Personal Information Grid */
+
+.pd-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.pd-info-item {
+  min-width: 0;
+  min-height: 83px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #f9fbfe;
+  border: 1px solid #edf1f6;
+  border-radius: 11px;
+  transition: 0.2s ease;
+}
+
+.pd-info-item:hover {
+  background: #f5f9ff;
+  border-color: #dce8fa;
+  transform: translateY(-1px);
+}
+
+.pd-info-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3987f6;
+  background: #eaf2ff;
+  border-radius: 10px;
+}
+
+.pd-info-item > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pd-info-item span {
+  color: #9aa6b7;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pd-info-item strong {
+  color: #34445b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ACCOUNT INFORMATION
+========================================== */
+
+.pd-account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pd-account-item {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: #fafbfe;
+  border: 1px solid #edf1f6;
+  border-radius: 11px;
+}
+
+.pd-account-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a72d6;
+  background: #f1edff;
+  border-radius: 11px;
+}
+
+.pd-account-item > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pd-account-item span {
+  color: #9aa6b7;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pd-account-item strong {
+  color: #34445b;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PASSWORD / SECURITY CARD
+========================================== */
+
+.pd-security-card {
+  padding: 25px 27px 27px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(35, 55, 80, 0.025);
+}
+
+.pd-security-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.pd-security-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3987f6;
+  background: #eaf2ff;
+  border-radius: 12px;
+}
+
+.pd-security-heading > div:last-child > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #3987f6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pd-security-heading h2 {
+  margin: 0 0 5px;
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.pd-security-heading p {
+  margin: 0;
+  color: #8290a3;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pd-password-form {
+  width: 100%;
+}
+
+.pd-password-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.pd-password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pd-password-field label {
+  color: #526176;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pd-password-field input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  color: #263548;
+  background: #f9fbfe;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  outline: none;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 11px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pd-password-field input:hover {
+  border-color: #cbd8e8;
+}
+
+.pd-password-field input:focus {
+  background: #ffffff;
+  border: 1px solid #3987f6;
+  outline: none;
+  box-shadow: none;
+}
+
+.pd-password-field input::placeholder {
+  color: #a0aabb;
+}
+
+.pd-password-field small {
+  color: #a0aabb;
+  font-size: 9px;
+}
+
+.pd-form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 13px;
+  margin-top: 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pd-form-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pd-form-message.error {
+  color: #c94d59;
+  background: #fff1f2;
+  border: 1px solid #f7d5d8;
+}
+
+.pd-form-message.success {
+  color: #16845c;
+  background: #eaf8f2;
+  border: 1px solid #d3f0e3;
+}
+
+.pd-password-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px;
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid #edf1f6;
+}
+
+.pd-password-actions p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #8290a3;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.pd-password-actions p svg {
+  flex-shrink: 0;
+  color: #20b486;
+}
+
+.pd-reset-button,
+.pd-primary-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  color: #ffffff;
+  background: #3987f6;
+  border: 1px solid #3987f6;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pd-reset-button:hover:not(:disabled),
+.pd-primary-button:hover {
+  background: #2673df;
+  border-color: #2673df;
+  box-shadow: 0 4px 12px rgba(57, 135, 246, 0.18);
+  transform: translateY(-1px);
+}
+
+.pd-reset-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================
+   FOCUS AND INTERACTION
+========================================== */
+
+.patient-details-admin-page a:focus,
+.patient-details-admin-page button:focus {
+  outline: none;
+}
+
+.patient-details-admin-page a:focus-visible,
+.patient-details-admin-page button:focus-visible,
+.patient-details-admin-page input:focus-visible {
+  outline: 2px solid #3987f6;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1150px) {
+  .pd-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .pd-overview-body {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 20px;
+    padding: 23px;
+  }
+
+  .pd-avatar-frame {
+    width: 112px;
+    height: 112px;
+  }
+
+  .pd-overview-footer > div {
+    padding: 15px 17px;
+  }
+}
+
+@media (max-width: 760px) {
+  .patient-details-admin-page .admin-content {
+    padding-top: 25px;
+  }
+
+  .pd-page-heading {
+    align-items: flex-start;
+  }
+
+  .pd-overview-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pd-overview-info {
+    width: 100%;
+  }
+
+  .pd-profile-meta,
+  .pd-overview-badges {
+    justify-content: center;
+  }
+
+  .pd-inline-message {
+    justify-content: center;
+  }
+
+  .pd-overview-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-overview-footer > div {
+    padding: 13px 20px;
+  }
+
+  .pd-overview-footer > div + div {
+    border-left: none;
+    border-top: 1px solid #e8edf4;
+  }
+
+  .pd-password-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pd-reset-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .pd-page-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .pd-page-heading h1 {
+    font-size: 25px;
+  }
+
+  .pd-back-button {
+    align-self: flex-start;
+  }
+
+  .pd-overview-top {
+    padding: 0 16px;
+  }
+
+  .pd-record-id {
+    font-size: 9px;
+  }
+
+  .pd-overview-body {
+    padding: 21px 16px;
+  }
+
+  .pd-overview-info h2 {
+    font-size: 21px;
+  }
+
+  .pd-profile-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pd-section-card,
+  .pd-security-card {
+    padding: 19px 15px;
+  }
+
+  .pd-section-heading {
+    gap: 10px;
+  }
+
+  .pd-section-heading h2,
+  .pd-security-heading h2 {
+    font-size: 15px;
+  }
+
+  .pd-info-grid,
+  .pd-account-grid,
+  .pd-password-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-info-item {
+    min-height: 74px;
+  }
+
+  .pd-password-actions p {
+    align-items: flex-start;
+  }
+}
+
+/* FIX PASSWORD INPUT DOUBLE BORDER */
+
+.patient-details-admin-page .pd-security-card .pd-password-field input,
+.patient-details-admin-page .pd-security-card .pd-password-field input:focus,
+.patient-details-admin-page .pd-security-card .pd-password-field input:hover {
+  border: 1px solid #dce4ef !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.patient-details-admin-page .pd-security-card .pd-password-field input:focus {
+  border-color: #3987f6 !important;
+}

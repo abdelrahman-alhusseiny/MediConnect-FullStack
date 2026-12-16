@@ -1,0 +1,1301 @@
+
+/* ==========================================
+   MEDICONNECT - DOCTOR REVIEWS
+   Appointments Layout + Purple Theme
+========================================== */
+
+.doctor-reviews-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f4f7fb;
+  color: #263548;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.doctor-reviews-page *,
+.doctor-reviews-page *::before,
+.doctor-reviews-page *::after {
+  box-sizing: border-box;
+}
+
+/* SIDEBAR */
+
+.doctor-reviews-page .doctor-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: #fff;
+  border-right: 1px solid #e8edf4;
+  padding: 25px 17px 17px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.doctor-reviews-page .doctor-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px;
+  text-decoration: none;
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .doctor-brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #8765d5;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 13px rgba(135, 101, 213, 0.22);
+}
+
+.doctor-reviews-page .doctor-brand-text h2 {
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 5px;
+}
+
+.doctor-reviews-page .doctor-brand-text span {
+  color: #8290a3;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.doctor-reviews-page .doctor-sidebar-label {
+  padding: 0 11px;
+  margin-bottom: 11px;
+  color: #a0aabb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .doctor-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-height: 0;
+  flex-shrink: 1;
+}
+
+.doctor-reviews-page .doctor-side-link {
+  min-height: 43px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 9px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  flex-shrink: 1;
+}
+
+.doctor-reviews-page .doctor-side-link svg {
+  flex-shrink: 0;
+  color: #8290a3;
+  transition: 0.25s ease;
+}
+
+.doctor-reviews-page .doctor-side-link:hover {
+  background: #f5f1ff;
+  color: #8765d5;
+}
+
+.doctor-reviews-page .doctor-side-link:hover svg {
+  color: #8765d5;
+}
+
+.doctor-reviews-page .doctor-side-link.active {
+  background: #f0ebff;
+  color: #8765d5;
+  font-weight: 700;
+}
+
+.doctor-reviews-page .doctor-side-link.active svg {
+  color: #8765d5;
+}
+
+.doctor-reviews-page .doctor-sidebar-bottom {
+  padding: 13px 5px 0;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .doctor-logout {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  margin-bottom: 13px;
+  color: #718096;
+  background: #f8fafd;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.doctor-reviews-page .doctor-logout:hover:not(:disabled) {
+  color: #e45d68;
+  background: #fff1f1;
+  border-color: #f7d5d8;
+}
+
+.doctor-reviews-page .doctor-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-reviews-page .doctor-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8290a3;
+  font-size: 10px;
+}
+
+.doctor-reviews-page .doctor-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20b486;
+  box-shadow: 0 0 0 4px #e6f8f1;
+}
+
+.doctor-reviews-page .doctor-sidebar-bottom > p {
+  color: #a0aabb;
+  font-size: 9px;
+  margin: 11px 0 0;
+}
+
+/* MAIN CONTENT & TOPBAR */
+
+.doctor-reviews-page .doctor-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  width: calc(100% - 260px);
+  max-width: none;
+  padding: 0 38px;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-reviews-page .doctor-topbar {
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.doctor-reviews-page .doctor-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aabb;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.doctor-reviews-page .doctor-breadcrumb a {
+  color: #8290a3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.doctor-reviews-page .doctor-breadcrumb a:hover {
+  color: #8765d5;
+}
+
+.doctor-reviews-page .doctor-breadcrumb span {
+  color: #8765d5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.doctor-reviews-page .doctor-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .doctor-topbar-actions > span {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.doctor-reviews-page .doctor-topbar-avatar {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f0ebff;
+  color: #8765d5;
+}
+
+.doctor-reviews-page .doctor-content {
+  width: 100%;
+  flex: 1;
+  padding: 30px 0 35px;
+}
+
+/* WELCOME SECTION */
+
+.doctor-reviews-page .reviews-welcome {
+  position: relative;
+  min-height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 38px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 15px;
+  box-shadow: 0 4px 17px rgba(35, 55, 80, 0.035);
+}
+
+.doctor-reviews-page .reviews-welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.doctor-reviews-page .reviews-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  background: #f0ebff;
+  color: #8765d5;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  margin-bottom: 13px;
+}
+
+.doctor-reviews-page .reviews-welcome h1 {
+  color: #263548;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.doctor-reviews-page .reviews-welcome h1 span {
+  color: #8765d5;
+}
+
+.doctor-reviews-page .reviews-welcome-content > p {
+  max-width: 580px;
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 17px;
+}
+
+.doctor-reviews-page .reviews-welcome-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #718096;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.doctor-reviews-page .reviews-welcome-note svg {
+  width: 27px;
+  height: 27px;
+  padding: 5px;
+  flex-shrink: 0;
+  color: #20b486;
+  background: #e6f8f1;
+  border-radius: 8px;
+}
+
+/* WELCOME ILLUSTRATION */
+
+.doctor-reviews-page .reviews-welcome-visual {
+  width: 240px;
+  min-width: 210px;
+  height: 195px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-reviews-page .reviews-visual-circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.doctor-reviews-page .reviews-visual-circle.circle-one {
+  width: 180px;
+  height: 180px;
+  background: #f3efff;
+}
+
+.doctor-reviews-page .reviews-visual-circle.circle-two {
+  width: 135px;
+  height: 135px;
+  background: #e8e0ff;
+  opacity: 0.8;
+}
+
+.doctor-reviews-page .reviews-visual-card {
+  width: 145px;
+  height: 150px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e9e2fb;
+  border-radius: 19px;
+  box-shadow: 0 13px 35px rgba(135, 101, 213, 0.14);
+  transform: rotate(-5deg);
+}
+
+.doctor-reviews-page .reviews-visual-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8765d5;
+  background: #f0ebff;
+  border-radius: 20px;
+}
+
+.doctor-reviews-page .reviews-visual-line {
+  height: 5px;
+  margin-top: 8px;
+  background: #e7edf6;
+  border-radius: 5px;
+}
+
+.doctor-reviews-page .reviews-visual-line.line-one {
+  width: 75px;
+}
+
+.doctor-reviews-page .reviews-visual-line.line-two {
+  width: 48px;
+  margin-top: 5px;
+}
+
+.doctor-reviews-page .reviews-visual-badge {
+  position: absolute;
+  right: -45px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  color: #8765d5;
+  background: #fff;
+  border: 1px solid #e9e2fb;
+  border-radius: 9px;
+  box-shadow: 0 5px 15px rgba(40, 65, 100, 0.08);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* STATISTICS */
+
+.doctor-reviews-page .reviews-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+.doctor-reviews-page .reviews-stat-card {
+  min-width: 0;
+  min-height: 105px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 3px 12px rgba(40, 65, 100, 0.025);
+  transition: 0.2s ease;
+}
+
+.doctor-reviews-page .reviews-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(40, 65, 100, 0.065);
+  border-color: #e1d8fa;
+}
+
+.doctor-reviews-page .reviews-stat-icon {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  background: #f0ebff;
+  color: #8765d5;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-reviews-page .reviews-stat-icon.secondary {
+  color: #25ad91;
+  background: #e6f8f3;
+}
+
+.doctor-reviews-page .reviews-stat-icon.third {
+  color: #d49a45;
+  background: #fff5e8;
+}
+
+.doctor-reviews-page .reviews-stat-info {
+  min-width: 0;
+}
+
+.doctor-reviews-page .reviews-stat-card span {
+  display: block;
+  font-size: 9px;
+  color: #8290a3;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.doctor-reviews-page .reviews-stat-card h3 {
+  margin: 0;
+  color: #263548;
+  font-size: 19px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.doctor-reviews-page .reviews-stat-card small {
+  display: block;
+  margin-top: 5px;
+  color: #a0aabb;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.doctor-reviews-page .reviews-average-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doctor-reviews-page .reviews-average-value .reviews-stars {
+  gap: 2px;
+}
+
+.doctor-reviews-page .reviews-average-value h3 {
+  min-width: 25px;
+}
+
+/* REVIEWS CONTENT CONTAINER */
+
+.doctor-reviews-page .reviews-content {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 4px 17px rgba(35, 55, 80, 0.035);
+}
+
+.doctor-reviews-page .reviews-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.doctor-reviews-page .reviews-section-eyebrow {
+  display: block;
+  color: #8765d5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 7px;
+}
+
+.doctor-reviews-page .reviews-section-heading h2 {
+  color: #263548;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.doctor-reviews-page .reviews-section-heading p {
+  margin: 7px 0 0;
+  color: #8290a3;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.doctor-reviews-page .reviews-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .reviews-refresh-btn {
+  min-height: 40px;
+  background: #f8fafd;
+  color: #718096;
+  border: 1px solid #e8edf4;
+  padding: 0 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.doctor-reviews-page .reviews-refresh-btn:hover:not(:disabled) {
+  background: #f0ebff;
+  color: #8765d5;
+  border-color: #e1d8fa;
+}
+
+.doctor-reviews-page .reviews-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-reviews-page .reviews-refresh-spinning {
+  animation: reviews-spin 0.8s linear infinite;
+}
+
+/* RESULTS HEADING */
+
+.doctor-reviews-page .reviews-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0 13px;
+  margin: 23px 0 15px;
+  border-top: 1px solid #edf1f6;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.doctor-reviews-page .reviews-results-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doctor-reviews-page .reviews-results-heading > div > span {
+  color: #a0aabb;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.doctor-reviews-page .reviews-results-heading strong {
+  color: #8765d5;
+  font-size: 11px;
+}
+
+.doctor-reviews-page .reviews-results-label {
+  color: #9aa6b7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* REVIEW CARDS */
+
+.doctor-reviews-page .reviews-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.doctor-reviews-page .review-card {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 21px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.doctor-reviews-page .review-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 13px 13px 0 0;
+  background: #a58be8;
+  opacity: 0.9;
+}
+
+.doctor-reviews-page .review-card:hover {
+  transform: translateY(-4px);
+  border-color: #e1d8fa;
+  box-shadow: 0 10px 25px rgba(115, 83, 180, 0.075);
+}
+
+.doctor-reviews-page .review-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.doctor-reviews-page .review-patient {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.doctor-reviews-page .review-patient-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee8ff;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .review-patient-info {
+  min-width: 0;
+}
+
+.doctor-reviews-page .review-patient-info h3 {
+  margin: 0 0 6px;
+  color: #263548;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-reviews-page .review-patient-info span {
+  color: #91a0a7;
+  font-size: 10px;
+}
+
+.doctor-reviews-page .review-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.doctor-reviews-page .reviews-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.doctor-reviews-page .review-rating strong {
+  color: #6d818b;
+  font-size: 11px;
+}
+
+.doctor-reviews-page .review-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 16px;
+  background: #f7f5fc;
+  border-radius: 9px;
+  min-height: 75px;
+}
+
+.doctor-reviews-page .review-comment svg {
+  color: #8765d5;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.doctor-reviews-page .review-comment p {
+  color: #617985;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* REVIEW CARD FOOTER - FIXED ALIGNMENT */
+
+.doctor-reviews-page .review-card-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f6;
+}
+
+.doctor-reviews-page .review-card-footer > span {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  color: #91a0a7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.doctor-reviews-page .review-card-footer .review-number {
+  justify-self: start;
+}
+
+.doctor-reviews-page .review-card-footer .review-verified {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  color: #25ad91;
+  text-align: right;
+}
+
+.doctor-reviews-page .review-card-footer .review-verified svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* EMPTY & LOADING STATES */
+
+.doctor-reviews-page .reviews-empty,
+.doctor-reviews-page .reviews-loading {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.doctor-reviews-page .reviews-empty-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 17px;
+  border-radius: 20px;
+  background: #f0ebff;
+  color: #8765d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-reviews-page .reviews-empty-eyebrow {
+  display: block;
+  color: #8765d5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 8px;
+}
+
+.doctor-reviews-page .reviews-empty h3,
+.doctor-reviews-page .reviews-loading h3 {
+  color: #263548;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 9px;
+}
+
+.doctor-reviews-page .reviews-empty p,
+.doctor-reviews-page .reviews-loading p {
+  color: #8290a3;
+  font-size: 12px;
+  margin: 0 auto;
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+.doctor-reviews-page .reviews-spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #eee8fb;
+  border-top-color: #8765d5;
+  border-radius: 50%;
+  animation: reviews-spin 0.8s linear infinite;
+  margin: 0 auto 17px;
+}
+
+@keyframes reviews-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ERROR */
+
+.doctor-reviews-page .reviews-error {
+  background: #fff1f1;
+  border: 1px solid #f3d0d0;
+  color: #b94d4d;
+  border-radius: 9px;
+  padding: 15px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.doctor-reviews-page .reviews-error strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.doctor-reviews-page .reviews-error p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.doctor-reviews-page .reviews-error button {
+  flex-shrink: 0;
+  background: #dc747b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* BOTTOM NOTE */
+
+.doctor-reviews-page .reviews-bottom-note {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+}
+
+.doctor-reviews-page .reviews-bottom-note-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8765d5;
+  background: #f0ebff;
+  border-radius: 11px;
+}
+
+.doctor-reviews-page .reviews-bottom-note > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.doctor-reviews-page .reviews-bottom-note h3 {
+  margin: 0;
+  color: #263548;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.doctor-reviews-page .reviews-bottom-note p {
+  margin: 6px 0 0;
+  color: #8290a3;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.doctor-reviews-page .reviews-bottom-note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  color: #8765d5;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.doctor-reviews-page .reviews-bottom-note-link:hover {
+  gap: 10px;
+}
+
+/* FOOTER */
+
+.doctor-reviews-page .doctor-footer {
+  min-height: 75px;
+  flex-shrink: 0;
+  margin-top: 0;
+  border-top: 1px solid #e8edf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.doctor-reviews-page .doctor-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8765d5;
+}
+
+.doctor-reviews-page .doctor-footer-brand strong {
+  color: #526176;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.doctor-reviews-page .doctor-footer > p {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: center;
+  margin: 0;
+}
+
+.doctor-reviews-page .doctor-footer > span {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* FOCUS */
+
+.doctor-reviews-page a:focus,
+.doctor-reviews-page button:focus {
+  outline: none;
+}
+
+.doctor-reviews-page a:focus-visible,
+.doctor-reviews-page button:focus-visible {
+  outline: 2px solid #8765d5;
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 1200px) {
+  .doctor-reviews-page .doctor-sidebar {
+    width: 230px;
+  }
+
+  .doctor-reviews-page .doctor-main {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    padding: 0 23px;
+  }
+
+  .doctor-reviews-page .doctor-side-link {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .doctor-reviews-page .reviews-welcome {
+    padding: 27px;
+  }
+
+  .doctor-reviews-page .reviews-stats {
+    gap: 11px;
+  }
+
+  .doctor-reviews-page .reviews-stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .doctor-reviews-page .reviews-list {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .doctor-reviews-page .reviews-welcome-visual {
+    min-width: 170px;
+    transform: scale(0.85);
+  }
+
+  .doctor-reviews-page .reviews-content {
+    padding: 20px;
+  }
+
+  .doctor-reviews-page .review-card {
+    padding: 18px;
+  }
+
+  .doctor-reviews-page .reviews-stat-card h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 950px) {
+  .doctor-reviews-page .reviews-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doctor-reviews-page .reviews-list {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-reviews-page .review-card {
+    padding: 22px;
+  }
+}
+
+/* TABLET & MOBILE SIDEBAR */
+
+@media (max-width: 760px) {
+  .doctor-reviews-page .doctor-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px 13px;
+    border-right: none;
+    border-bottom: 1px solid #e8edf4;
+    overflow: hidden;
+  }
+
+  .doctor-reviews-page .doctor-brand {
+    margin-bottom: 15px;
+  }
+
+  .doctor-reviews-page .doctor-sidebar-label {
+    display: none;
+  }
+
+  .doctor-reviews-page .doctor-sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding-bottom: 3px;
+  }
+
+  .doctor-reviews-page .doctor-side-link {
+    min-height: 39px;
+    padding: 0 12px;
+    white-space: nowrap;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .doctor-reviews-page .doctor-sidebar-bottom {
+    display: none;
+  }
+
+  .doctor-reviews-page .doctor-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .doctor-reviews-page .doctor-topbar {
+    height: 65px;
+  }
+
+  .doctor-reviews-page .doctor-content {
+    padding: 25px 0;
+  }
+
+  .doctor-reviews-page .reviews-welcome {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .doctor-reviews-page .reviews-welcome-visual {
+    display: none;
+  }
+
+  .doctor-reviews-page .doctor-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 520px) {
+  .doctor-reviews-page .doctor-main {
+    padding: 0 13px;
+  }
+
+  .doctor-reviews-page .doctor-breadcrumb {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .doctor-reviews-page .doctor-topbar-actions > span {
+    display: none;
+  }
+
+  .doctor-reviews-page .reviews-welcome {
+    padding: 22px 19px;
+    margin-bottom: 17px;
+  }
+
+  .doctor-reviews-page .reviews-welcome h1 {
+    font-size: 25px;
+  }
+
+  .doctor-reviews-page .reviews-welcome-content > p {
+    font-size: 11px;
+  }
+
+  .doctor-reviews-page .reviews-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .doctor-reviews-page .reviews-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-reviews-page .reviews-heading-actions {
+    width: 100%;
+  }
+
+  .doctor-reviews-page .reviews-heading-actions > * {
+    flex: 1;
+  }
+
+  .doctor-reviews-page .reviews-content {
+    padding: 17px;
+  }
+
+  .doctor-reviews-page .reviews-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .doctor-reviews-page .review-card {
+    padding: 18px;
+  }
+
+  .doctor-reviews-page .review-card-header {
+    flex-wrap: wrap;
+  }
+
+  .doctor-reviews-page .reviews-bottom-note {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .doctor-reviews-page .reviews-bottom-note-link {
+    margin-left: 57px;
+  }
+
+  .doctor-reviews-page .doctor-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 0;
+  }
+
+  .doctor-reviews-page .doctor-footer > p,
+  .doctor-reviews-page .doctor-footer > span {
+    text-align: left;
+  }
+
+  .doctor-reviews-page .review-card-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .doctor-reviews-page .reviews-heading-actions .reviews-refresh-btn {
+    padding: 0 8px;
+    font-size: 8px;
+  }
+
+  .doctor-reviews-page .review-card-header {
+    flex-direction: column;
+  }
+
+  .doctor-reviews-page .review-rating {
+    align-items: flex-start;
+  }
+
+  /* Keep REVIEW number and Patient Feedback on the same row. */
+  .doctor-reviews-page .review-card-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    flex-direction: unset;
+    gap: 8px;
+  }
+
+  .doctor-reviews-page .review-card-footer > span {
+    white-space: nowrap;
+    font-size: 8px;
+  }
+
+  .doctor-reviews-page .review-card-footer .review-verified {
+    justify-self: end;
+  }
+
+  .doctor-reviews-page .reviews-error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

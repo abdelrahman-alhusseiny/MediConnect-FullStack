@@ -1,0 +1,96 @@
+
+/* ================================
+   MEDICONNECT - GLOBAL DESIGN
+================================ */
+
+:root {
+  --primary: #3987f6;
+  --primary-dark: #2673df;
+  --primary-light: #eaf2ff;
+  --background: #f4f7fb;
+  --surface: #ffffff;
+  --text: #263548;
+  --muted: #8290a3;
+  --border: #e8edf4;
+  --success: #20b486;
+  --danger: #e45d68;
+  --sidebar-width: 260px;
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(35, 55, 80, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* Global surfaces */
+
+.mc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.mc-primary-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.mc-primary-btn:hover {
+  background: var(--primary-dark);
+}
+
+.mc-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+.mc-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(57, 135, 246, 0.1);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+}

@@ -1,0 +1,1033 @@
+
+/* ==========================================
+   MEDICONNECT - PATIENT PAYMENT
+   Shared Patient Workspace Layout
+========================================== */
+
+.patient-payment-page {
+  --appointment-color: #9274c8;
+  --appointment-dark: #7656ad;
+  --appointment-light: #f2edfb;
+  --appointment-soft: #faf8fe;
+  --appointment-border: #e8def6;
+
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  background: #f4f7fb;
+  color: #263548;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.patient-payment-page .patient-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  padding: 25px 17px 17px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-right: 1px solid #e8edf4;
+  z-index: 100;
+}
+
+.patient-payment-page .patient-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px;
+  margin-bottom: 32px;
+  text-decoration: none;
+}
+
+.patient-payment-page .patient-brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #ffffff;
+  background: var(--appointment-color);
+  box-shadow: 0 5px 12px rgba(146, 116, 200, 0.2);
+}
+
+.patient-payment-page .patient-brand-text h2 {
+  margin: 0 0 4px;
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.patient-payment-page .patient-brand-text span {
+  color: #8290a3;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.patient-payment-page .patient-sidebar-label {
+  padding: 0 10px;
+  margin-bottom: 13px;
+  color: #a0aaba;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.patient-payment-page .patient-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.patient-payment-page .patient-side-link {
+  position: relative;
+  min-height: 48px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 9px;
+  color: #748196;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.patient-payment-page .patient-side-link:hover {
+  color: var(--appointment-dark);
+  background: #faf8fe;
+}
+
+.patient-payment-page .patient-side-link.active {
+  color: var(--appointment-dark);
+  background: var(--appointment-light);
+  font-weight: 700;
+}
+
+.patient-payment-page .patient-side-active-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--appointment-color);
+}
+
+.patient-payment-page .patient-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.patient-payment-page .patient-logout {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #f0e7e7;
+  border-radius: 9px;
+  background: #fffafa;
+  color: #c16b6b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.patient-payment-page .patient-logout:hover:not(:disabled) {
+  background: #fff0f0;
+  border-color: #f1dada;
+}
+
+.patient-payment-page .patient-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.patient-payment-page .patient-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5px;
+  color: #8492a4;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-payment-page .patient-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38b982;
+  box-shadow: 0 0 0 3px #e8f8f0;
+}
+
+.patient-payment-page .patient-sidebar-bottom > p {
+  padding: 13px 5px 0;
+  margin: 0;
+  border-top: 1px solid #edf0f5;
+  color: #a0aaba;
+  font-size: 10px;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.patient-payment-page .patient-main {
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  margin-left: 260px;
+  padding: 0 38px;
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-payment-page .patient-topbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.patient-payment-page .patient-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a0aaba;
+  font-size: 12px;
+}
+
+.patient-payment-page .patient-breadcrumb a {
+  color: #8290a3;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.patient-payment-page .patient-breadcrumb a:hover {
+  color: var(--appointment-dark);
+}
+
+.patient-payment-page .patient-breadcrumb span {
+  color: var(--appointment-dark);
+  font-weight: 700;
+}
+
+.patient-payment-page .patient-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.patient-payment-page .patient-topbar-actions > span {
+  color: #8290a3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.patient-payment-page .patient-topbar-avatar {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--appointment-border);
+  border-radius: 50%;
+  background: var(--appointment-light);
+  color: var(--appointment-dark);
+}
+
+.patient-payment-page .patient-content {
+  width: 100%;
+  flex: 1;
+  padding: 32px 0 38px;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.patient-payment-heading {
+  margin-bottom: 27px;
+}
+
+.patient-payment-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--appointment-dark);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.patient-payment-back:hover {
+  color: var(--appointment-color);
+  transform: translateX(-2px);
+}
+
+.patient-payment-title {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.patient-payment-title-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--appointment-border);
+  border-radius: 16px;
+  background: var(--appointment-light);
+  color: var(--appointment-dark);
+}
+
+.patient-payment-title span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--appointment-color);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.patient-payment-title h1 {
+  margin: 0 0 7px;
+  color: #263548;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.patient-payment-title p {
+  margin: 0;
+  color: #8290a3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   LOADING AND ERROR
+========================================== */
+
+.patient-payment-state {
+  padding: 55px 20px;
+  border: 1px solid #e8edf4;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(38, 53, 72, 0.035);
+  color: var(--appointment-color);
+  text-align: center;
+}
+
+.patient-payment-state h3 {
+  margin: 17px 0 8px;
+  color: #263548;
+  font-size: 18px;
+}
+
+.patient-payment-state p {
+  color: #8290a3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.patient-payment-spinner {
+  animation: patient-payment-spin 1s linear infinite;
+}
+
+@keyframes patient-payment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.patient-payment-state.payment-error {
+  color: #d65d68;
+}
+
+.patient-payment-state button {
+  margin-top: 12px;
+  padding: 11px 23px;
+  border: none;
+  border-radius: 8px;
+  background: var(--appointment-color);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.patient-payment-state button:hover {
+  background: var(--appointment-dark);
+}
+
+/* ==========================================
+   PAYMENT VERIFICATION
+========================================== */
+
+.patient-payment-verifying {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--appointment-border);
+  border-radius: 10px;
+  background: var(--appointment-light);
+  color: var(--appointment-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   PAYMENT RESULT MESSAGE
+========================================== */
+
+.patient-payment-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px 19px;
+  margin-bottom: 22px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+}
+
+.patient-payment-result > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.patient-payment-result strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.patient-payment-result p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.patient-payment-result.success {
+  border-color: #d5efe1;
+  background: #effaf4;
+  color: #16865c;
+}
+
+.patient-payment-result.success p {
+  color: #52816b;
+}
+
+.patient-payment-result.warning {
+  border-color: #f2e4c9;
+  background: #fff8eb;
+  color: #a97820;
+}
+
+.patient-payment-result.warning p {
+  color: #92764b;
+}
+
+.patient-payment-result.error {
+  border-color: #f3dada;
+  background: #fff2f2;
+  color: #bd4545;
+}
+
+.patient-payment-result.error p {
+  color: #966565;
+}
+
+/* ==========================================
+   PAYMENT CONTENT
+========================================== */
+
+.patient-payment-content {
+  width: 100%;
+}
+
+.patient-payment-card {
+  padding: 25px;
+  margin-bottom: 19px;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(38, 53, 72, 0.035);
+}
+
+.patient-payment-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.patient-payment-section-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--appointment-light);
+  color: var(--appointment-dark);
+}
+
+.patient-payment-section-title span {
+  display: block;
+  margin-bottom: 4px;
+  color: #a0aaba;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.patient-payment-section-title h2 {
+  margin: 0;
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   DOCTOR / APPOINTMENT REFERENCE
+========================================== */
+
+.patient-payment-doctor {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  margin-bottom: 23px;
+  border: 1px solid var(--appointment-border);
+  border-radius: 11px;
+  background: var(--appointment-soft);
+}
+
+.patient-payment-doctor-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--appointment-light);
+  color: var(--appointment-dark);
+}
+
+.patient-payment-doctor > div:nth-child(2) {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.patient-payment-doctor > div:nth-child(2) > span {
+  color: #8290a3;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.patient-payment-doctor > div:nth-child(2) > strong {
+  color: #263548;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.patient-payment-doctor > div:nth-child(2) > small {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.patient-payment-reference {
+  margin-left: auto;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  border-left: 1px solid var(--appointment-border);
+}
+
+.patient-payment-reference span {
+  color: #a0aaba;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.patient-payment-reference strong {
+  color: var(--appointment-dark);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   APPOINTMENT DATA
+========================================== */
+
+.patient-payment-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 30px;
+}
+
+.patient-payment-data > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.patient-payment-data > div > span {
+  color: #929eae;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-payment-data > div > strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.patient-payment-data > div > strong svg {
+  flex-shrink: 0;
+  color: var(--appointment-color);
+}
+
+.patient-payment-data .payment-paid-text {
+  color: #16865c;
+}
+
+.patient-payment-data .payment-pending-text {
+  color: #b77a1d;
+}
+
+.payment-data-summary {
+  padding-bottom: 22px;
+}
+
+/* ==========================================
+   TOTAL PRICE
+========================================== */
+
+.patient-payment-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 20px;
+  border: 1px solid var(--appointment-border);
+  border-radius: 11px;
+  background: var(--appointment-soft);
+}
+
+.patient-payment-total-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.patient-payment-total-label > span {
+  color: #526176;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.patient-payment-total-label > small {
+  color: #9aa5b4;
+  font-size: 10px;
+}
+
+.patient-payment-total > strong {
+  color: var(--appointment-dark);
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   PAYMENT AVAILABILITY
+========================================== */
+
+.patient-payment-action-card {
+  padding: 25px;
+}
+
+.patient-payment-availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+}
+
+.patient-payment-availability > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.patient-payment-availability strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.patient-payment-availability p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.patient-payment-availability.available {
+  border-color: #d5efe1;
+  background: #effaf4;
+  color: #16865c;
+}
+
+.patient-payment-availability.available p {
+  color: #52816b;
+}
+
+.patient-payment-availability.unavailable {
+  border-color: #f2e4c9;
+  background: #fff8eb;
+  color: #b77a1d;
+}
+
+.patient-payment-availability.unavailable p {
+  color: #92764b;
+}
+
+/* ==========================================
+   PAYMENT BUTTON
+========================================== */
+
+.patient-payment-button {
+  width: 100%;
+  min-height: 51px;
+  padding: 12px 18px;
+  margin-top: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--appointment-color);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-payment-button:hover:not(:disabled) {
+  background: var(--appointment-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 13px rgba(118, 86, 173, 0.2);
+}
+
+.patient-payment-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.patient-payment-processing-note {
+  margin: 12px 0 0;
+  color: #8290a3;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ==========================================
+   PAYMENT SECURITY
+========================================== */
+
+.patient-payment-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 17px;
+  margin-top: 18px;
+  border-top: 1px solid #edf0f5;
+  color: #8290a3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-payment-security svg {
+  color: #38a77b;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.patient-payment-page .patient-footer {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #e8edf4;
+}
+
+.patient-payment-page .patient-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--appointment-dark);
+}
+
+.patient-payment-page .patient-footer-brand strong {
+  color: #526176;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.patient-payment-page .patient-footer > p {
+  margin: 0;
+  color: #929eae;
+  font-size: 11px;
+}
+
+.patient-payment-page .patient-footer > span {
+  color: #a0aaba;
+  font-size: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1200px) {
+  .patient-payment-page .patient-sidebar {
+    width: 230px;
+  }
+
+  .patient-payment-page .patient-main {
+    width: calc(100% - 230px);
+    margin-left: 230px;
+    padding: 0 23px;
+  }
+
+  .patient-payment-card {
+    padding: 22px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 760px) {
+  .patient-payment-page {
+    flex-direction: column;
+  }
+
+  .patient-payment-page .patient-sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #e8edf4;
+  }
+
+  .patient-payment-page .patient-brand {
+    margin-bottom: 18px;
+  }
+
+  .patient-payment-page .patient-sidebar-label {
+    margin-bottom: 9px;
+  }
+
+  .patient-payment-page .patient-sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .patient-payment-page .patient-side-link {
+    min-height: 39px;
+    padding: 0 10px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .patient-payment-page .patient-side-link svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .patient-payment-page .patient-side-active-dot {
+    display: none;
+  }
+
+  .patient-payment-page .patient-sidebar-bottom {
+    display: none;
+  }
+
+  .patient-payment-page .patient-main {
+    width: 100%;
+    min-height: auto;
+    margin-left: 0;
+    padding: 0 18px;
+  }
+
+  .patient-payment-page .patient-topbar {
+    min-height: 65px;
+  }
+
+  .patient-payment-page .patient-content {
+    padding: 25px 0;
+  }
+
+  .patient-payment-page .patient-footer {
+    min-height: 70px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .patient-payment-page .patient-main {
+    padding: 0 13px;
+  }
+
+  .patient-payment-page .patient-breadcrumb {
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .patient-payment-page .patient-topbar-actions > span {
+    display: none;
+  }
+
+  .patient-payment-title {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .patient-payment-title-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+
+  .patient-payment-title-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .patient-payment-title h1 {
+    font-size: 21px;
+  }
+
+  .patient-payment-title p {
+    font-size: 12px;
+  }
+
+  .patient-payment-card {
+    padding: 19px 15px;
+  }
+
+  .patient-payment-section-title h2 {
+    font-size: 15px;
+  }
+
+  .patient-payment-data {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .patient-payment-doctor {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .patient-payment-reference {
+    width: 100%;
+    margin: 5px 0 0;
+    padding: 12px 0 0;
+    align-items: flex-start;
+    border-top: 1px solid var(--appointment-border);
+    border-left: none;
+  }
+
+  .patient-payment-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .patient-payment-total > strong {
+    font-size: 20px;
+  }
+
+  .patient-payment-page .patient-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .patient-payment-page .patient-footer > p {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.patient-payment-page button:focus-visible,
+.patient-payment-page a:focus-visible {
+  outline: 3px solid rgba(146, 116, 200, 0.3);
+  outline-offset: 3px;
+}

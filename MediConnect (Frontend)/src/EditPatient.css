@@ -1,0 +1,657 @@
+@import './PatientDetails.css';
+
+/* ==========================================
+   EDIT PATIENT - PAGE FOUNDATION
+========================================== */
+
+.edit-patient-admin-page {
+  background: #f4f7fb;
+  color: #263548;
+}
+
+.edit-patient-admin-page .edit-patient-content {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  min-width: 0;
+}
+
+.edit-patient-admin-page .edit-patient-heading {
+  align-items: center;
+}
+
+/* ==========================================
+   FORM PANELS
+========================================== */
+
+.edit-patient-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
+}
+
+.edit-patient-panel {
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 16px;
+  padding: 27px 29px;
+  box-shadow: 0 5px 20px rgba(35, 55, 80, 0.035);
+  min-width: 0;
+}
+
+.edit-patient-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.edit-patient-panel-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #eaf2ff;
+  color: #3987f6;
+}
+
+.edit-patient-panel-heading h2 {
+  margin: 0 0 6px;
+  color: #263548;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.edit-patient-panel-heading p {
+  margin: 0;
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.edit-patient-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.edit-patient-section-icon {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: #3987f6;
+  background: #edf4ff;
+}
+
+.edit-patient-section-heading h3 {
+  margin: 0 0 5px;
+  color: #263548;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.edit-patient-section-heading p {
+  margin: 0;
+  color: #8996a8;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.edit-patient-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 24px;
+}
+
+.edit-patient-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.edit-patient-field label {
+  color: #526176;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edit-patient-input-wrap {
+  width: 100%;
+  min-height: 47px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  background: #fbfcfe;
+  border: 1px solid #e1e8f1;
+  border-radius: 9px;
+  color: #98a5b6;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.edit-patient-input-wrap:focus-within {
+  background: #ffffff;
+  border-color: #3987f6;
+}
+
+.edit-patient-input-wrap > svg {
+  flex: 0 0 auto;
+  color: #91a0b3;
+}
+
+.edit-patient-input-wrap input,
+.edit-patient-input-wrap select {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #35445a;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.edit-patient-input-wrap input:focus,
+.edit-patient-input-wrap select:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.edit-patient-input-wrap input::placeholder {
+  color: #a6b0bf;
+}
+
+.edit-patient-input-wrap select {
+  cursor: pointer;
+}
+
+.edit-patient-select-wrap {
+  position: relative;
+}
+
+.edit-patient-select-wrap select {
+  appearance: auto;
+}
+
+.edit-patient-input-wrap input[type="date"] {
+  color: #536176;
+  cursor: pointer;
+}
+
+/* Prevent inherited global input styles from creating double borders */
+.edit-patient-admin-page .edit-patient-input-wrap input,
+.edit-patient-admin-page .edit-patient-input-wrap input:hover,
+.edit-patient-admin-page .edit-patient-input-wrap input:focus,
+.edit-patient-admin-page .edit-patient-input-wrap select,
+.edit-patient-admin-page .edit-patient-input-wrap select:hover,
+.edit-patient-admin-page .edit-patient-input-wrap select:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   PROFILE IMAGE
+========================================== */
+
+.edit-patient-image-panel {
+  padding-bottom: 29px;
+}
+
+.edit-patient-image-content {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 20px;
+  background: #fafcff;
+  border: 1px solid #edf1f6;
+  border-radius: 13px;
+}
+
+.edit-patient-image-preview {
+  width: 150px;
+  height: 150px;
+  flex: 0 0 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  background: #f0f4fa;
+}
+
+.edit-patient-preview-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.edit-patient-no-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #9aa8b9;
+  font-size: 11px;
+}
+
+.edit-patient-image-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.edit-patient-image-details h4 {
+  margin: 0 0 8px;
+  color: #35445a;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.edit-patient-image-details p {
+  max-width: 560px;
+  margin: 0 0 17px;
+  color: #8491a3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.edit-patient-image-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.edit-patient-image-actions input[type="file"] {
+  display: none;
+}
+
+.edit-patient-upload-label,
+.edit-patient-delete-image {
+  min-height: 39px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.edit-patient-upload-label {
+  background: #3987f6;
+  color: #ffffff;
+  border: 1px solid #3987f6;
+}
+
+.edit-patient-upload-label:hover {
+  background: #2876e5;
+  border-color: #2876e5;
+}
+
+.edit-patient-delete-image {
+  background: #fff5f5;
+  color: #d6535d;
+  border: 1px solid #f3d8da;
+}
+
+.edit-patient-delete-image:hover {
+  background: #ffebec;
+  border-color: #e9bfc2;
+}
+
+.edit-patient-delete-image:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-patient-image-details small {
+  margin-top: 13px;
+  color: #9aa5b4;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.edit-patient-selected-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  margin-top: 12px;
+  color: #65758b;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.edit-patient-file-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #20b486;
+}
+
+/* ==========================================
+   FORM ERROR
+========================================== */
+
+.edit-patient-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  margin: 0;
+  border: 1px solid #f4d6d8;
+  border-radius: 10px;
+  background: #fff6f6;
+  color: #c94c55;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.edit-patient-form-error svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.edit-patient-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  padding: 20px 0 5px;
+}
+
+.edit-patient-cancel,
+.edit-patient-submit {
+  min-width: 125px;
+  min-height: 43px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-patient-cancel {
+  border: 1px solid #e1e7ef;
+  background: #ffffff;
+  color: #68778b;
+}
+
+.edit-patient-cancel:hover {
+  background: #f5f7fa;
+  border-color: #cfd8e5;
+}
+
+.edit-patient-submit {
+  border: 1px solid #3987f6;
+  background: #3987f6;
+  color: #ffffff;
+}
+
+.edit-patient-submit:hover {
+  background: #2876e5;
+  border-color: #2876e5;
+}
+
+.edit-patient-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   LOADING / ERROR STATES
+========================================== */
+
+.edit-patient-state-card {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px solid #e8edf4;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(35, 55, 80, 0.035);
+}
+
+.edit-patient-state-card h3 {
+  margin: 15px 0 7px;
+  color: #35445a;
+  font-size: 16px;
+}
+
+.edit-patient-state-card p {
+  max-width: 420px;
+  margin: 0;
+  color: #8794a6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.edit-patient-loader {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #e7effb;
+  border-top-color: #3987f6;
+  border-radius: 50%;
+  animation: editPatientSpin 0.8s linear infinite;
+}
+
+@keyframes editPatientSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.edit-patient-state-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #fff1f1;
+  color: #d65b63;
+}
+
+.edit-patient-state-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  margin-top: 19px;
+  padding: 0 17px;
+  border-radius: 8px;
+  background: #3987f6;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.edit-patient-state-link:hover {
+  background: #2876e5;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+  .edit-patient-panel {
+    padding: 23px;
+  }
+
+  .edit-patient-image-content {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .edit-patient-admin-page .edit-patient-content {
+    gap: 18px;
+  }
+
+  .edit-patient-admin-page .edit-patient-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .edit-patient-panel {
+    padding: 20px;
+  }
+
+  .edit-patient-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .edit-patient-image-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .edit-patient-image-preview {
+    width: 135px;
+    height: 135px;
+    flex-basis: 135px;
+  }
+
+  .edit-patient-image-details {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .edit-patient-panel {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .edit-patient-panel-heading {
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .edit-patient-panel-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .edit-patient-panel-heading h2 {
+    font-size: 15px;
+  }
+
+  .edit-patient-panel-heading p {
+    font-size: 11px;
+  }
+
+  .edit-patient-image-content {
+    padding: 14px;
+  }
+
+  .edit-patient-image-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .edit-patient-upload-label,
+  .edit-patient-delete-image {
+    width: 100%;
+  }
+
+  .edit-patient-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .edit-patient-cancel,
+  .edit-patient-submit {
+    width: 100%;
+  }
+}
+/* Topbar Administrator Info */
+.edit-patient-admin-page .admin-topbar-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.edit-patient-admin-page .admin-topbar-user-info strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: #263548;
+  line-height: 1.3;
+}
+
+.edit-patient-admin-page .admin-topbar-user-info span {
+  font-size: 10px;
+  font-weight: 400;
+  color: #8290a3;
+  line-height: 1.3;
+}
+
+.edit-patient-admin-page .admin-topbar-avatar {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  border-radius: 50%;
+}

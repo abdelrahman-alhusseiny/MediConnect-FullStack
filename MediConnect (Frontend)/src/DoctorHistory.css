@@ -1,0 +1,1860 @@
+/* ==========================================
+   MEDICONNECT - DOCTOR HISTORY
+   Amber Theme - Same Doctor Appointments Design
+========================================== */
+
+.doctor-history-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f4f7fb;
+  color: #263548;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.doctor-history-page *,
+.doctor-history-page *::before,
+.doctor-history-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.doctor-history-page .doctor-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: #fff;
+  border-right: 1px solid #e8edf4;
+  padding: 25px 17px 17px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.doctor-history-page .doctor-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px;
+  text-decoration: none;
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.doctor-history-page .doctor-brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #F59E0B;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 13px rgba(245, 158, 11, 0.22);
+}
+
+.doctor-history-page .doctor-brand-text h2 {
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 5px;
+}
+
+.doctor-history-page .doctor-brand-text span {
+  color: #8290a3;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.doctor-history-page .doctor-sidebar-label {
+  padding: 0 11px;
+  margin-bottom: 11px;
+  color: #a0aabb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  flex-shrink: 0;
+}
+
+.doctor-history-page .doctor-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-height: 0;
+  flex-shrink: 1;
+}
+
+.doctor-history-page .doctor-side-link {
+  min-height: 43px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 9px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  flex-shrink: 1;
+}
+
+.doctor-history-page .doctor-side-link svg {
+  flex-shrink: 0;
+  color: #8290a3;
+  transition: 0.25s ease;
+}
+
+.doctor-history-page .doctor-side-link:hover {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.doctor-history-page .doctor-side-link:hover svg {
+  color: #F59E0B;
+}
+
+.doctor-history-page .doctor-side-link.active {
+  background: #FEF3C7;
+  color: #F59E0B;
+  font-weight: 700;
+}
+
+.doctor-history-page .doctor-side-link.active svg {
+  color: #F59E0B;
+}
+
+.doctor-history-page .doctor-sidebar-bottom {
+  padding: 13px 5px 0;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.doctor-history-page .doctor-logout {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  margin-bottom: 13px;
+  color: #718096;
+  background: #f8fafd;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.doctor-history-page .doctor-logout:hover:not(:disabled) {
+  color: #e45d68;
+  background: #fff1f1;
+  border-color: #f7d5d8;
+}
+
+.doctor-history-page .doctor-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-history-page .doctor-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8290a3;
+  font-size: 10px;
+}
+
+.doctor-history-page .doctor-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20b486;
+  box-shadow: 0 0 0 4px #e6f8f1;
+}
+
+.doctor-history-page .doctor-sidebar-bottom > p {
+  color: #a0aabb;
+  font-size: 9px;
+  margin: 11px 0 0;
+}
+
+/* ==========================================
+   MAIN CONTENT & TOPBAR
+========================================== */
+
+.doctor-history-page .doctor-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  width: calc(100% - 260px);
+  max-width: none;
+  padding: 0 38px;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-history-page .doctor-topbar {
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.doctor-history-page .doctor-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aabb;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.doctor-history-page .doctor-breadcrumb a {
+  color: #8290a3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.doctor-history-page .doctor-breadcrumb a:hover {
+  color: #F59E0B;
+}
+
+.doctor-history-page .doctor-breadcrumb span {
+  color: #F59E0B;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.doctor-history-page .doctor-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.doctor-history-page .doctor-topbar-actions > span {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.doctor-history-page .doctor-topbar-avatar {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #FEF3C7;
+  color: #F59E0B;
+}
+
+.doctor-history-page .doctor-content {
+  width: 100%;
+  flex: 1;
+  padding: 30px 0 35px;
+}
+
+/* ==========================================
+   WELCOME SECTION
+========================================== */
+
+.doctor-history-page .schedules-welcome {
+  position: relative;
+  min-height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 38px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 15px;
+  box-shadow: 0 4px 17px rgba(35, 55, 80, 0.035);
+}
+
+.doctor-history-page .schedules-welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.doctor-history-page .schedules-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  background: #FEF3C7;
+  color: #D97706;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  margin-bottom: 13px;
+}
+
+.doctor-history-page .schedules-welcome h1 {
+  color: #263548;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.doctor-history-page .schedules-welcome h1 span {
+  color: #F59E0B;
+}
+
+.doctor-history-page .schedules-welcome-content > p {
+  max-width: 580px;
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 17px;
+}
+
+.doctor-history-page .schedules-welcome-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #718096;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.doctor-history-page .schedules-welcome-note svg {
+  width: 27px;
+  height: 27px;
+  padding: 5px;
+  flex-shrink: 0;
+  color: #20b486;
+  background: #e6f8f1;
+  border-radius: 8px;
+}
+
+/* Welcome Illustration */
+
+.doctor-history-page .schedules-welcome-visual {
+  width: 240px;
+  min-width: 210px;
+  height: 195px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-history-page .schedules-visual-circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.doctor-history-page .schedules-visual-circle.circle-one {
+  width: 180px;
+  height: 180px;
+  background: #FFFBEB;
+}
+
+.doctor-history-page .schedules-visual-circle.circle-two {
+  width: 135px;
+  height: 135px;
+  background: #FEF3C7;
+  opacity: 0.8;
+}
+
+.doctor-history-page .schedules-visual-card {
+  width: 145px;
+  height: 150px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #FDE68A;
+  border-radius: 19px;
+  box-shadow: 0 13px 35px rgba(245, 158, 11, 0.14);
+  transform: rotate(-5deg);
+}
+
+.doctor-history-page .schedules-visual-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D97706;
+  background: #FEF3C7;
+  border-radius: 20px;
+}
+
+.doctor-history-page .schedules-visual-line {
+  height: 5px;
+  margin-top: 8px;
+  background: #e7edf6;
+  border-radius: 5px;
+}
+
+.doctor-history-page .schedules-visual-line.line-one {
+  width: 75px;
+}
+
+.doctor-history-page .schedules-visual-line.line-two {
+  width: 48px;
+  margin-top: 5px;
+}
+
+.doctor-history-page .schedules-visual-badge {
+  position: absolute;
+  right: -45px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  color: #D97706;
+  background: #fff;
+  border: 1px solid #FDE68A;
+  border-radius: 9px;
+  box-shadow: 0 5px 15px rgba(40, 65, 100, 0.08);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   SIX STATISTICS CARDS
+========================================== */
+
+.doctor-history-page .schedules-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+.doctor-history-page .schedule-stat-card {
+  min-width: 0;
+  min-height: 105px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 3px 12px rgba(40, 65, 100, 0.025);
+  transition: 0.2s ease;
+}
+
+.doctor-history-page .schedule-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(40, 65, 100, 0.065);
+  border-color: #FDE68A;
+}
+
+.doctor-history-page .schedule-stat-icon {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  background: #FEF3C7;
+  color: #D97706;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-history-page .schedule-stat-icon.secondary {
+  color: #25ad91;
+  background: #e6f8f3;
+}
+
+.doctor-history-page .schedule-stat-icon.third {
+  color: #8b78d6;
+  background: #f0edff;
+}
+
+.doctor-history-page .schedule-stat-icon.fourth {
+  color: #e5a34b;
+  background: #fff5e8;
+}
+
+.doctor-history-page .schedule-stat-icon.fifth {
+  color: #3b9caa;
+  background: #e8f7f8;
+}
+
+.doctor-history-page .schedule-stat-icon.sixth {
+  color: #d17b9b;
+  background: #fff0f5;
+}
+
+.doctor-history-page .schedule-stat-info {
+  min-width: 0;
+}
+
+.doctor-history-page .schedule-stat-card span {
+  display: block;
+  font-size: 9px;
+  color: #8290a3;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.doctor-history-page .schedule-stat-card h3 {
+  margin: 0;
+  color: #263548;
+  font-size: 19px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.doctor-history-page .schedule-stat-card small {
+  display: block;
+  margin-top: 5px;
+  color: #a0aabb;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   HISTORY CONTENT CONTAINER
+========================================== */
+
+.doctor-history-page .schedules-content {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 4px 17px rgba(35, 55, 80, 0.035);
+}
+
+.doctor-history-page .schedules-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.doctor-history-page .schedules-section-eyebrow {
+  display: block;
+  color: #D97706;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 7px;
+}
+
+.doctor-history-page .schedules-section-heading h2 {
+  color: #263548;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.doctor-history-page .schedules-section-heading p {
+  margin: 7px 0 0;
+  color: #8290a3;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.doctor-history-page .schedules-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.doctor-history-page .refresh-schedules-btn {
+  min-height: 40px;
+  background: #f8fafd;
+  color: #718096;
+  border: 1px solid #e8edf4;
+  padding: 0 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.doctor-history-page .refresh-schedules-btn:hover:not(:disabled) {
+  background: #FEF3C7;
+  color: #D97706;
+  border-color: #FDE68A;
+}
+
+.doctor-history-page .refresh-schedules-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-history-page .refresh-spinning {
+  animation: history-spin 0.8s linear infinite;
+}
+
+/* ==========================================
+   FILTERS & TOOLBAR
+========================================== */
+
+.doctor-history-page .schedules-toolbar {
+  margin: 23px 0 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.doctor-history-page .schedule-filter,
+.doctor-history-page .schedule-sort {
+  min-height: 45px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #e2e9f2;
+  border-radius: 9px;
+  padding: 0 12px;
+  color: #D97706;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.doctor-history-page .schedule-filter:focus-within,
+.doctor-history-page .schedule-sort:focus-within {
+  border-color: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.08);
+}
+
+.doctor-history-page .schedule-filter select,
+.doctor-history-page .schedule-sort select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: #fff;
+  color: #526176;
+  padding: 10px 0;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.doctor-history-page .schedule-filter select:disabled,
+.doctor-history-page .schedule-sort select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-history-page .history-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 20px;
+}
+
+.doctor-history-page .history-reset-btn {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  background: #fff1f1;
+  color: #dc747b;
+  border: 1px solid #f7d5d8;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-history-page .history-reset-btn:hover:not(:disabled) {
+  background: #ffe5e7;
+}
+
+.doctor-history-page .history-reset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.doctor-history-page .appointments-clinics-error {
+  color: #b94d4d;
+  background: #fff1f1;
+  border: 1px solid #f3d0d0;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+/* ==========================================
+   RESULTS HEADING
+========================================== */
+
+.doctor-history-page .schedules-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0 13px;
+  margin-bottom: 15px;
+  border-top: 1px solid #edf1f6;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.doctor-history-page .schedules-results-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doctor-history-page .schedules-results-heading > div > span {
+  color: #a0aabb;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.doctor-history-page .schedules-results-heading strong {
+  color: #D97706;
+  font-size: 11px;
+}
+
+.doctor-history-page .schedules-page-indicator {
+  color: #9aa6b7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* ==========================================
+   HISTORY CARDS
+========================================== */
+
+.doctor-history-page .schedules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.doctor-history-page .schedule-card {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 21px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.doctor-history-page .schedule-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 13px 13px 0 0;
+  background: #FBBF24;
+  opacity: 0.9;
+}
+
+.doctor-history-page .schedule-card:hover {
+  transform: translateY(-4px);
+  border-color: #FDE68A;
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.075);
+}
+
+.doctor-history-page .schedule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 19px;
+  min-width: 0;
+}
+
+.doctor-history-page .schedule-card-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #FFFBEB;
+  color: #D97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-history-page .schedule-id {
+  background: #f3f7fc;
+  color: #8290a3;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.doctor-history-page .appointment-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #f3f7fc;
+  color: #8290a3;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.doctor-history-page .status-pending {
+  background: #fff5e8;
+  color: #d9953e;
+}
+
+.doctor-history-page .status-confirmed {
+  background: #e6f8f3;
+  color: #25ad91;
+}
+
+.doctor-history-page .status-completed {
+  background: #f0edff;
+  color: #8b78d6;
+}
+
+.doctor-history-page .status-cancelled {
+  background: #fff0f1;
+  color: #dc747b;
+}
+
+.doctor-history-page .status-unknown {
+  background: #f3f7fc;
+  color: #8290a3;
+}
+
+.doctor-history-page .appointment-card-main {
+  min-width: 0;
+}
+
+.doctor-history-page .schedule-card-subtitle {
+  display: block;
+  color: #D97706;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.doctor-history-page .appointment-card-main h3 {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #263548;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-history-page .schedule-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 11px 0;
+  color: #D97706;
+}
+
+.doctor-history-page .schedule-info-row svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.doctor-history-page .schedule-info-row span {
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Appointment Details Strip */
+
+.doctor-history-page .appointment-details-strip {
+  margin-top: 15px;
+  padding: 13px 14px;
+  background: #FFFBEB;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.doctor-history-page .appointment-details-strip > div:first-child {
+  min-width: 0;
+}
+
+.doctor-history-page .appointment-details-strip span {
+  display: block;
+  color: #8290a3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+
+.doctor-history-page .appointment-details-strip strong {
+  color: #D97706;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.doctor-history-page .appointment-details-strip-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #FEF3C7;
+  color: #D97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card Actions */
+
+.doctor-history-page .schedule-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f6;
+}
+
+.doctor-history-page .schedule-card-actions button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 37px;
+  border: none;
+  border-radius: 7px;
+  padding: 0 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-history-page .schedule-card-actions button:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.doctor-history-page .schedule-card-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-history-page .schedule-view-btn {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.doctor-history-page .history-card-actions .schedule-view-btn {
+  width: 100%;
+  flex: 1 1 100%;
+}
+
+/* ==========================================
+   LOADING & EMPTY STATES
+========================================== */
+
+.doctor-history-page .schedules-empty,
+.doctor-history-page .schedules-loading {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.doctor-history-page .schedules-empty-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 17px;
+  border-radius: 20px;
+  background: #FEF3C7;
+  color: #D97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-history-page .schedules-empty-eyebrow {
+  display: block;
+  color: #D97706;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 8px;
+}
+
+.doctor-history-page .schedules-empty h3,
+.doctor-history-page .schedules-loading h3 {
+  color: #263548;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 9px;
+}
+
+.doctor-history-page .schedules-empty p,
+.doctor-history-page .schedules-loading p {
+  color: #8290a3;
+  font-size: 12px;
+  margin: 0 auto 20px;
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+.doctor-history-page .schedules-spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #e5edf8;
+  border-top-color: #F59E0B;
+  border-radius: 50%;
+  animation: history-spin 0.8s linear infinite;
+  margin: 0 auto 17px;
+}
+
+@keyframes history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.doctor-history-page .add-schedule-btn {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  background: #F59E0B;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-history-page .add-schedule-btn:hover {
+  background: #D97706;
+}
+
+/* Error */
+
+.doctor-history-page .schedules-error {
+  background: #fff1f1;
+  border: 1px solid #f3d0d0;
+  color: #b94d4d;
+  border-radius: 9px;
+  padding: 15px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.doctor-history-page .schedules-error strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.doctor-history-page .schedules-error p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.doctor-history-page .schedules-error button {
+  flex-shrink: 0;
+  background: #dc747b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.doctor-history-page .schedules-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #edf1f6;
+}
+
+.doctor-history-page .schedules-pagination button {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #F59E0B;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0 13px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-history-page .schedules-pagination button:hover:not(:disabled) {
+  background: #D97706;
+}
+
+.doctor-history-page .schedules-pagination button:disabled {
+  background: #e8edf4;
+  color: #a0aabb;
+  cursor: not-allowed;
+}
+
+.doctor-history-page .schedule-page-number {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #8290a3;
+}
+
+.doctor-history-page .schedule-page-number strong {
+  color: #D97706;
+  font-size: 12px;
+}
+
+/* ==========================================
+   BOTTOM NOTE
+========================================== */
+
+.doctor-history-page .schedules-bottom-note {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+}
+
+.doctor-history-page .schedules-bottom-note-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D97706;
+  background: #FEF3C7;
+  border-radius: 11px;
+}
+
+.doctor-history-page .schedules-bottom-note > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.doctor-history-page .schedules-bottom-note h3 {
+  margin: 0;
+  color: #263548;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.doctor-history-page .schedules-bottom-note p {
+  margin: 6px 0 0;
+  color: #8290a3;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.doctor-history-page .schedules-bottom-note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  color: #D97706;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.doctor-history-page .schedules-bottom-note-link:hover {
+  gap: 10px;
+}
+
+/* ==========================================
+   DETAILS MODAL
+========================================== */
+
+.doctor-history-page .appointment-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 43, 67, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.doctor-history-page .appointment-details-modal,
+.doctor-history-page .appointment-modal-loading {
+  background: #fff;
+  width: 100%;
+  max-width: 760px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border: 1px solid #e8edf4;
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(25, 43, 67, 0.2);
+}
+
+.doctor-history-page .appointment-modal-loading {
+  max-width: 350px;
+  text-align: center;
+  padding: 35px;
+}
+
+.doctor-history-page .appointment-modal-loading p {
+  color: #8290a3;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+.doctor-history-page .appointment-modal-close {
+  position: absolute;
+  right: 17px;
+  top: 13px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fb;
+  border: none;
+  border-radius: 8px;
+  color: #8290a3;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-history-page .appointment-modal-close:hover {
+  background: #fff0f1;
+  color: #dc747b;
+}
+
+.doctor-history-page .appointment-modal-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.doctor-history-page .appointment-modal-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #FEF3C7;
+  color: #D97706;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.doctor-history-page .appointment-modal-eyebrow {
+  display: block;
+  color: #D97706;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.doctor-history-page .appointment-modal-heading h2 {
+  color: #263548;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 5px 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-history-page .appointment-modal-section {
+  padding: 21px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.doctor-history-page .appointment-modal-section h3,
+.doctor-history-page .appointment-modal-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  color: #34475c;
+  font-size: 13px;
+}
+
+.doctor-history-page .appointment-modal-section h3 svg,
+.doctor-history-page .appointment-modal-notes h3 svg {
+  color: #D97706;
+}
+
+.doctor-history-page .appointment-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.doctor-history-page .appointment-modal-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e8edf4;
+  border-radius: 8px;
+  background: #f8fafd;
+}
+
+.doctor-history-page .appointment-modal-item span {
+  display: block;
+  margin-bottom: 7px;
+  color: #99a5b3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.doctor-history-page .appointment-modal-item strong {
+  display: block;
+  color: #405268;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.doctor-history-page .appointment-modal-notes {
+  padding: 20px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.doctor-history-page .appointment-modal-notes p {
+  margin: 0;
+  padding: 13px;
+  border-radius: 8px;
+  background: #FFFBEB;
+  color: #68788c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.doctor-history-page .appointment-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 20px;
+}
+
+.doctor-history-page .appointment-modal-actions button {
+  min-height: 39px;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-history-page .appointment-modal-close-btn {
+  background: #f1f4f8;
+  color: #526176;
+}
+
+.doctor-history-page .appointment-modal-close-btn:hover {
+  background: #e8edf4;
+}
+
+.doctor-history-page .history-details-error-content {
+  padding: 20px 5px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.doctor-history-page .history-details-error-content > svg {
+  color: #dc747b;
+  margin-bottom: 12px;
+}
+
+.doctor-history-page .history-details-error-content h3 {
+  color: #263548;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.doctor-history-page .history-details-error-content p {
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.doctor-history-page .history-details-error-content button {
+  width: 100%;
+  min-height: 39px;
+  border: 0;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.doctor-history-page .doctor-footer {
+  min-height: 75px;
+  flex-shrink: 0;
+  margin-top: 0;
+  border-top: 1px solid #e8edf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.doctor-history-page .doctor-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #D97706;
+}
+
+.doctor-history-page .doctor-footer-brand strong {
+  color: #526176;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.doctor-history-page .doctor-footer > p {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: center;
+  margin: 0;
+}
+
+.doctor-history-page .doctor-footer > span {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* ==========================================
+   FOCUS
+========================================== */
+
+.doctor-history-page a:focus,
+.doctor-history-page button:focus {
+  outline: none;
+}
+
+.doctor-history-page a:focus-visible,
+.doctor-history-page button:focus-visible,
+.doctor-history-page select:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1200px) {
+  .doctor-history-page .doctor-sidebar {
+    width: 230px;
+  }
+
+  .doctor-history-page .doctor-main {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    padding: 0 23px;
+  }
+
+  .doctor-history-page .doctor-side-link {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .doctor-history-page .schedules-welcome {
+    padding: 27px;
+  }
+
+  .doctor-history-page .schedules-stats {
+    gap: 11px;
+  }
+
+  .doctor-history-page .schedule-stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .doctor-history-page .schedules-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .doctor-history-page .schedules-welcome-visual {
+    min-width: 170px;
+    transform: scale(0.85);
+  }
+
+  .doctor-history-page .schedules-content {
+    padding: 20px;
+  }
+
+  .doctor-history-page .schedule-card {
+    padding: 18px;
+  }
+
+  .doctor-history-page .schedule-stat-card h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 950px) {
+  .doctor-history-page .schedules-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doctor-history-page .schedules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-history-page .schedule-card {
+    padding: 22px;
+  }
+
+  .doctor-history-page .schedules-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .doctor-history-page .schedule-sort {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================
+   TABLET & MOBILE SIDEBAR
+========================================== */
+
+@media (max-width: 760px) {
+  .doctor-history-page .doctor-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px 13px;
+    border-right: none;
+    border-bottom: 1px solid #e8edf4;
+    overflow: hidden;
+  }
+
+  .doctor-history-page .doctor-brand {
+    margin-bottom: 15px;
+  }
+
+  .doctor-history-page .doctor-sidebar-label {
+    display: none;
+  }
+
+  .doctor-history-page .doctor-sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding-bottom: 3px;
+  }
+
+  .doctor-history-page .doctor-side-link {
+    min-height: 39px;
+    padding: 0 12px;
+    white-space: nowrap;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .doctor-history-page .doctor-sidebar-bottom {
+    display: none;
+  }
+
+  .doctor-history-page .doctor-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .doctor-history-page .doctor-topbar {
+    height: 65px;
+  }
+
+  .doctor-history-page .doctor-content {
+    padding: 25px 0;
+  }
+
+  .doctor-history-page .schedules-welcome {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .doctor-history-page .schedules-welcome-visual {
+    display: none;
+  }
+
+  .doctor-history-page .doctor-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+  .doctor-history-page .doctor-main {
+    padding: 0 13px;
+  }
+
+  .doctor-history-page .doctor-breadcrumb {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .doctor-history-page .doctor-topbar-actions > span {
+    display: none;
+  }
+
+  .doctor-history-page .schedules-welcome {
+    padding: 22px 19px;
+    margin-bottom: 17px;
+  }
+
+  .doctor-history-page .schedules-welcome h1 {
+    font-size: 25px;
+  }
+
+  .doctor-history-page .schedules-welcome-content > p {
+    font-size: 11px;
+  }
+
+  .doctor-history-page .schedules-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .doctor-history-page .schedules-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-history-page .schedules-heading-actions {
+    width: 100%;
+  }
+
+  .doctor-history-page .schedules-heading-actions > * {
+    flex: 1;
+  }
+
+  .doctor-history-page .schedules-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-history-page .schedule-sort {
+    grid-column: auto;
+  }
+
+  .doctor-history-page .schedules-content {
+    padding: 17px;
+  }
+
+  .doctor-history-page .schedules-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .doctor-history-page .schedule-card {
+    padding: 18px;
+  }
+
+  .doctor-history-page .schedules-pagination {
+    gap: 9px;
+  }
+
+  .doctor-history-page .schedules-pagination button {
+    padding: 0 9px;
+    font-size: 8px;
+    gap: 3px;
+  }
+
+  .doctor-history-page .schedule-page-number {
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .doctor-history-page .schedules-bottom-note {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .doctor-history-page .schedules-bottom-note-link {
+    margin-left: 57px;
+  }
+
+  .doctor-history-page .doctor-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 0;
+  }
+
+  .doctor-history-page .doctor-footer > p,
+  .doctor-history-page .doctor-footer > span {
+    text-align: left;
+  }
+
+  .doctor-history-page .appointment-details-modal {
+    padding: 22px;
+  }
+
+  .doctor-history-page .appointment-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-history-page .schedule-card-header {
+    flex-wrap: wrap;
+  }
+
+  .doctor-history-page .appointment-status {
+    margin-left: auto;
+  }
+
+  .doctor-history-page .history-filter-actions {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .doctor-history-page .schedules-heading-actions {
+    gap: 6px;
+  }
+
+  .doctor-history-page .schedules-heading-actions .refresh-schedules-btn {
+    padding: 0 8px;
+    font-size: 8px;
+  }
+
+  .doctor-history-page .schedules-results-heading > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+/* ==========================================
+   REMOVE ORANGE FOCUS RECTANGLE FROM FILTERS
+========================================== */
+
+.doctor-history-page .schedule-filter:focus-within,
+.doctor-history-page .schedule-sort:focus-within {
+  border-color: #e2e9f2;
+  box-shadow: none;
+}
+
+.doctor-history-page .schedule-filter select:focus,
+.doctor-history-page .schedule-filter select:focus-visible,
+.doctor-history-page .schedule-sort select:focus,
+.doctor-history-page .schedule-sort select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep the filter appearance unchanged while selecting */
+.doctor-history-page .schedule-filter,
+.doctor-history-page .schedule-sort {
+  transition: border-color 0.2s ease;
+}

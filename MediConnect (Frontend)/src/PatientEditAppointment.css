@@ -1,0 +1,1393 @@
+/* ==========================================
+   MEDICONNECT - PATIENT EDIT APPOINTMENT
+   Premium Light Purple Workspace
+========================================== */
+
+.patient-edit-appointment-page {
+  --edit-color: #9274c8;
+  --edit-dark: #7656ad;
+  --edit-light: #f2edfb;
+  --edit-soft: #faf8fe;
+  --edit-border: #e8def6;
+  --edit-text: #263548;
+  --edit-muted: #8290a3;
+
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  background: #f4f7fb;
+  color: var(--edit-text);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.patient-edit-appointment-page *,
+.patient-edit-appointment-page *::before,
+.patient-edit-appointment-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.patient-edit-appointment-page .patient-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e8edf4;
+  padding: 25px 17px 17px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.patient-edit-appointment-page .patient-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px;
+  text-decoration: none;
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .patient-brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--edit-color);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 13px rgba(146, 116, 200, 0.22);
+}
+
+.patient-edit-appointment-page .patient-brand-text h2 {
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 5px;
+}
+
+.patient-edit-appointment-page .patient-brand-text span {
+  color: #8290a3;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.patient-edit-appointment-page .patient-sidebar-label {
+  padding: 0 11px;
+  margin-bottom: 11px;
+  color: #a0aabb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .patient-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 8px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: 5px 0;
+}
+
+.patient-edit-appointment-page .patient-side-link {
+  min-height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 9px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .patient-side-link svg {
+  flex-shrink: 0;
+  color: #8290a3;
+  transition: 0.25s ease;
+}
+
+.patient-edit-appointment-page .patient-side-link:hover {
+  background: var(--edit-soft);
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .patient-side-link:hover svg {
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .patient-side-link.active {
+  background: var(--edit-light);
+  color: var(--edit-dark);
+  font-weight: 700;
+}
+
+.patient-edit-appointment-page .patient-side-link.active svg {
+  color: var(--edit-dark);
+}
+
+/* Sidebar Bottom */
+
+.patient-edit-appointment-page .patient-sidebar-bottom {
+  padding: 13px 5px 0;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .patient-logout {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  margin-bottom: 13px;
+  color: #718096;
+  background: #f8fafd;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.patient-edit-appointment-page .patient-logout:hover {
+  color: #e45d68;
+  background: #fff1f1;
+  border-color: #f7d5d8;
+}
+
+.patient-edit-appointment-page .patient-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.patient-edit-appointment-page .patient-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8290a3;
+  font-size: 10px;
+}
+
+.patient-edit-appointment-page .patient-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20b486;
+  box-shadow: 0 0 0 4px #e6f8f1;
+}
+
+.patient-edit-appointment-page .patient-sidebar-bottom > p {
+  color: #a0aabb;
+  font-size: 9px;
+  margin: 11px 0 0;
+}
+
+/* ==========================================
+   MAIN & TOPBAR
+========================================== */
+
+.patient-edit-appointment-page .patient-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  width: calc(100% - 260px);
+  max-width: none;
+  padding: 0 38px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .patient-topbar {
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.patient-edit-appointment-page .patient-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aabb;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .patient-breadcrumb a {
+  color: #8290a3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.patient-edit-appointment-page .patient-breadcrumb a:hover {
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .patient-breadcrumb span {
+  color: var(--edit-dark);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.patient-edit-appointment-page .patient-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .patient-topbar-actions > span {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.patient-edit-appointment-page .patient-topbar-avatar {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--edit-light);
+  color: var(--edit-dark);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.patient-edit-appointment-page .patient-content {
+  width: 100%;
+  flex: 1;
+  padding: 32px 0 38px;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-appointment-container {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.patient-edit-appointment-page .edit-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.patient-edit-appointment-page .edit-heading-copy {
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-heading-eyebrow {
+  display: block;
+  color: var(--edit-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.patient-edit-appointment-page .edit-heading-copy h1 {
+  color: #263548;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.patient-edit-appointment-page .edit-heading-copy p {
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.patient-edit-appointment-page .edit-heading-back {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--edit-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--edit-dark);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: 0.25s ease;
+}
+
+.patient-edit-appointment-page .edit-heading-back:hover {
+  background: var(--edit-light);
+  border-color: #d8c9ed;
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   APPOINTMENT OVERVIEW
+========================================== */
+
+.patient-edit-appointment-page .edit-appointment-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px;
+  padding: 23px 25px;
+  margin-bottom: 19px;
+  background: linear-gradient(115deg, #ffffff 0%, #faf7ff 100%);
+  border: 1px solid #e7def4;
+  border-left: 4px solid var(--edit-color);
+  border-radius: 13px;
+  box-shadow: 0 5px 18px rgba(40, 65, 100, 0.035);
+}
+
+.patient-edit-appointment-page .edit-overview-main {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-overview-icon {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: var(--edit-light);
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .edit-overview-copy {
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-overview-copy > span {
+  display: block;
+  color: var(--edit-dark);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 6px;
+}
+
+.patient-edit-appointment-page .edit-overview-copy h2 {
+  color: #263548;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.patient-edit-appointment-page .edit-overview-copy p {
+  color: #8290a3;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.patient-edit-appointment-page .edit-overview-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+
+.patient-edit-appointment-page .edit-overview-status > span {
+  color: #9aa6b7;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.patient-edit-appointment-page .edit-overview-status > strong {
+  min-height: 31px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: #fff5e4;
+  color: #c58a25;
+  font-size: 10px;
+}
+
+.patient-edit-appointment-page .edit-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d69b32;
+}
+
+.patient-edit-appointment-page .edit-overview-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  padding-top: 18px;
+  border-top: 1px solid #eee8f7;
+}
+
+.patient-edit-appointment-page .edit-overview-details > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.patient-edit-appointment-page .edit-overview-details span {
+  color: #9aa6b7;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.patient-edit-appointment-page .edit-overview-details strong {
+  color: #405268;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   FORM LAYOUT
+========================================== */
+
+.patient-edit-appointment-page .edit-appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+/* ==========================================
+   FORM SECTIONS
+========================================== */
+
+.patient-edit-appointment-page .edit-form-section {
+  min-width: 0;
+  padding: 24px 25px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(40, 65, 100, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.patient-edit-appointment-page .edit-form-section:hover {
+  border-color: #e3d9f1;
+  box-shadow: 0 6px 18px rgba(40, 65, 100, 0.045);
+}
+
+.patient-edit-appointment-page .edit-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 17px;
+  margin-bottom: 21px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.patient-edit-appointment-page .edit-section-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--edit-light);
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .edit-section-heading > div:last-child {
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-section-heading span {
+  display: block;
+  color: #9a8bb5;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.patient-edit-appointment-page .edit-section-heading h2 {
+  color: #263548;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.patient-edit-appointment-page .edit-section-heading p {
+  color: #8290a3;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 5px 0 0;
+}
+
+/* ==========================================
+   PATIENT IMAGE
+========================================== */
+
+.patient-edit-appointment-page .edit-image-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-image-preview {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid #f0ebf9;
+  border-radius: 15px;
+  background: var(--edit-light);
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .edit-image-preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.patient-edit-appointment-page .edit-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-image-upload,
+.patient-edit-appointment-page .edit-image-delete {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.patient-edit-appointment-page .edit-image-upload {
+  background: var(--edit-color);
+  border: 1px solid var(--edit-color);
+  color: #ffffff;
+}
+
+.patient-edit-appointment-page .edit-image-upload:hover {
+  background: var(--edit-dark);
+  border-color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .edit-image-delete {
+  background: #fff1f1;
+  color: #c95858;
+  border: 1px solid #f4dada;
+}
+
+.patient-edit-appointment-page .edit-image-delete:hover {
+  background: #fce4e4;
+}
+
+.patient-edit-appointment-page .edit-image-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.patient-edit-appointment-page .edit-image-actions p {
+  flex-basis: 100%;
+  color: #9aa6b7;
+  font-size: 9px;
+  margin: 2px 0 0;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   FORM GRID & INPUTS
+========================================== */
+
+.patient-edit-appointment-page .edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.patient-edit-appointment-page .edit-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.patient-edit-appointment-page .edit-form-group label {
+  color: #526176;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.patient-edit-appointment-page .edit-form-group label > span {
+  color: #d45c68;
+  margin-left: 2px;
+}
+
+.patient-edit-appointment-page .edit-input-wrapper {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: #f8fafd;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  color: #9a8bb5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-edit-appointment-page .edit-input-wrapper:focus-within {
+  border-color: var(--edit-color);
+  box-shadow: 0 0 0 3px rgba(146, 116, 200, 0.08);
+}
+
+.patient-edit-appointment-page .edit-input-wrapper > svg {
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .edit-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263548;
+  font-family: inherit;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+.patient-edit-appointment-page .edit-input-wrapper input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.patient-edit-appointment-page .edit-input-wrapper input::placeholder {
+  color: #a0aabb;
+}
+
+.patient-edit-appointment-page .edit-form-group > select {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  outline: none;
+  background: #f8fafd;
+  color: #526176;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-edit-appointment-page .edit-form-group > select:focus {
+  border-color: var(--edit-color);
+  box-shadow: 0 0 0 3px rgba(146, 116, 200, 0.08);
+}
+
+.patient-edit-appointment-page .edit-form-group > select option {
+  color: #263548;
+  background: #ffffff;
+}
+
+.patient-edit-appointment-page .edit-form-group textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 13px 14px;
+  resize: vertical;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  outline: none;
+  background: #f8fafd;
+  color: #263548;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.7;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-edit-appointment-page .edit-form-group textarea:focus {
+  border-color: var(--edit-color);
+  box-shadow: 0 0 0 3px rgba(146, 116, 200, 0.08);
+}
+
+.patient-edit-appointment-page .edit-form-group textarea::placeholder {
+  color: #a0aabb;
+}
+
+/* ==========================================
+   PAYMENT OPTIONS
+========================================== */
+
+.patient-edit-appointment-page .edit-payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.patient-edit-appointment-page .edit-payment-option {
+  position: relative;
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid #e1e7ef;
+  border-radius: 10px;
+  background: #f8fafd;
+  color: #526176;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.patient-edit-appointment-page .edit-payment-option:hover {
+  border-color: #d8c9ed;
+  background: #fcfaff;
+}
+
+.patient-edit-appointment-page .edit-payment-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.patient-edit-appointment-page .edit-payment-option.selected {
+  border-color: var(--edit-color);
+  background: #faf7ff;
+  box-shadow: 0 0 0 2px rgba(146, 116, 200, 0.07);
+}
+
+.patient-edit-appointment-page .edit-payment-option-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #eee8f8;
+  color: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .edit-payment-option-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.patient-edit-appointment-page .edit-payment-option-copy strong {
+  color: #34445a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.patient-edit-appointment-page .edit-payment-option-copy small {
+  color: #9aa6b7;
+  font-size: 9px;
+}
+
+.patient-edit-appointment-page .edit-payment-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: var(--edit-color);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 0.2s ease;
+}
+
+.patient-edit-appointment-page .edit-payment-option.selected .edit-payment-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.patient-edit-appointment-page .edit-payment-option:focus-within {
+  outline: 2px solid var(--edit-color);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   FORM MESSAGES
+========================================== */
+
+.patient-edit-appointment-page .edit-form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.patient-edit-appointment-page .edit-form-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.patient-edit-appointment-page .edit-form-error {
+  color: #bd4545;
+  background: #fff0f0;
+  border: 1px solid #f4d3d3;
+}
+
+.patient-edit-appointment-page .edit-form-success {
+  color: #16865c;
+  background: #eaf8f0;
+  border: 1px solid #ccebd9;
+}
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.patient-edit-appointment-page .edit-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 21px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 11px;
+  box-shadow: 0 4px 15px rgba(40, 65, 100, 0.03);
+}
+
+.patient-edit-appointment-page .edit-actions-note {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8290a3;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.patient-edit-appointment-page .edit-actions-note svg {
+  flex-shrink: 0;
+  color: var(--edit-color);
+}
+
+.patient-edit-appointment-page .edit-appointment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.patient-edit-appointment-page .edit-cancel-button,
+.patient-edit-appointment-page .edit-save-button {
+  min-width: 125px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.patient-edit-appointment-page .edit-cancel-button {
+  color: #63748a;
+  background: #f8fafd;
+  border: 1px solid #e1e7ef;
+}
+
+.patient-edit-appointment-page .edit-cancel-button:hover {
+  background: #edf1f6;
+  border-color: #d7dfe9;
+}
+
+.patient-edit-appointment-page .edit-save-button {
+  color: #ffffff;
+  background: var(--edit-color);
+  border: 1px solid var(--edit-color);
+  box-shadow: 0 4px 10px rgba(146, 116, 200, 0.16);
+}
+
+.patient-edit-appointment-page .edit-save-button:hover:not(:disabled) {
+  background: var(--edit-dark);
+  border-color: var(--edit-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(118, 86, 173, 0.2);
+}
+
+.patient-edit-appointment-page .edit-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+   LOADING / ERROR STATES
+========================================== */
+
+.patient-edit-appointment-page .edit-appointment-state {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 25px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  box-shadow: 0 4px 16px rgba(40, 65, 100, 0.035);
+  text-align: center;
+}
+
+.patient-edit-appointment-page .edit-state-icon {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: var(--edit-light);
+  color: var(--edit-dark);
+  margin-bottom: 16px;
+}
+
+.patient-edit-appointment-page .edit-error-icon {
+  background: #fceeee;
+  color: #cc5555;
+}
+
+.patient-edit-appointment-page .edit-appointment-state h3 {
+  color: #263548;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.patient-edit-appointment-page .edit-appointment-state p {
+  max-width: 440px;
+  color: #8290a3;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.patient-edit-appointment-page .edit-retry-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--edit-color);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.patient-edit-appointment-page .edit-retry-button:hover {
+  background: var(--edit-dark);
+}
+
+.patient-edit-appointment-page .edit-spinner {
+  animation: edit-appointment-spin 0.9s linear infinite;
+}
+
+@keyframes edit-appointment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.patient-edit-appointment-page .patient-footer {
+  min-height: 75px;
+  flex-shrink: 0;
+  margin-top: 0;
+  border-top: 1px solid #e8edf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.patient-edit-appointment-page .patient-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--edit-color);
+}
+
+.patient-edit-appointment-page .patient-footer-brand strong {
+  color: #526176;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.patient-edit-appointment-page .patient-footer > p {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: center;
+  margin: 0;
+}
+
+.patient-edit-appointment-page .patient-footer > span {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* ==========================================
+   FOCUS
+========================================== */
+
+.patient-edit-appointment-page a:focus,
+.patient-edit-appointment-page button:focus {
+  outline: none;
+}
+
+.patient-edit-appointment-page a:focus-visible,
+.patient-edit-appointment-page button:focus-visible,
+.patient-edit-appointment-page input:focus-visible,
+.patient-edit-appointment-page select:focus-visible,
+.patient-edit-appointment-page textarea:focus-visible {
+  outline: 2px solid var(--edit-color);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   LAPTOP / SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .patient-edit-appointment-page .patient-sidebar {
+    width: 230px;
+  }
+
+  .patient-edit-appointment-page .patient-main {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    padding: 0 23px;
+  }
+
+  .patient-edit-appointment-page .edit-form-section {
+    padding: 21px;
+  }
+
+  .patient-edit-appointment-page .edit-overview-details {
+    gap: 12px;
+  }
+}
+
+/* ==========================================
+   TABLET / SMALL LAPTOP
+========================================== */
+
+@media (max-width: 950px) {
+  .patient-edit-appointment-page .edit-overview-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patient-edit-appointment-page .edit-form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .patient-edit-appointment-page .edit-appointment-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ==========================================
+   TABLET & MOBILE
+========================================== */
+
+@media (max-width: 760px) {
+  .patient-edit-appointment-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .patient-edit-appointment-page .patient-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px 13px;
+    border-right: none;
+    border-bottom: 1px solid #e8edf4;
+    overflow: hidden;
+  }
+
+  .patient-edit-appointment-page .patient-brand {
+    margin-bottom: 15px;
+  }
+
+  .patient-edit-appointment-page .patient-sidebar-label {
+    display: none;
+  }
+
+  .patient-edit-appointment-page .patient-sidebar-nav {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding-bottom: 3px;
+  }
+
+  .patient-edit-appointment-page .patient-side-link {
+    min-height: 39px;
+    padding: 0 12px;
+    white-space: nowrap;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .patient-edit-appointment-page .patient-sidebar-bottom {
+    display: none;
+  }
+
+  .patient-edit-appointment-page .patient-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .patient-edit-appointment-page .patient-topbar {
+    height: 65px;
+  }
+
+  .patient-edit-appointment-page .patient-content {
+    padding: 25px 0;
+  }
+
+  .patient-edit-appointment-page .edit-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .patient-edit-appointment-page .edit-heading-copy h1 {
+    font-size: 23px;
+  }
+
+  .patient-edit-appointment-page .edit-appointment-overview {
+    padding: 20px;
+  }
+
+  .patient-edit-appointment-page .edit-overview-details {
+    gap: 15px;
+  }
+
+  .patient-edit-appointment-page .edit-form-grid {
+    gap: 17px;
+  }
+
+  .patient-edit-appointment-page .edit-form-section {
+    padding: 19px;
+  }
+
+  .patient-edit-appointment-page .patient-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+  .patient-edit-appointment-page .patient-main {
+    padding: 0 13px;
+  }
+
+  .patient-edit-appointment-page .patient-breadcrumb {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .patient-edit-appointment-page .patient-topbar-actions > span {
+    display: none;
+  }
+
+  .patient-edit-appointment-page .edit-heading-copy h1 {
+    font-size: 21px;
+  }
+
+  .patient-edit-appointment-page .edit-heading-copy p {
+    font-size: 11px;
+  }
+
+  .patient-edit-appointment-page .edit-appointment-overview {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 18px 16px;
+  }
+
+  .patient-edit-appointment-page .edit-overview-main {
+    gap: 11px;
+  }
+
+  .patient-edit-appointment-page .edit-overview-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .patient-edit-appointment-page .edit-overview-copy h2 {
+    font-size: 16px;
+  }
+
+  .patient-edit-appointment-page .edit-overview-status {
+    align-items: flex-start;
+  }
+
+  .patient-edit-appointment-page .edit-overview-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+  }
+
+  .patient-edit-appointment-page .edit-section-heading {
+    gap: 10px;
+  }
+
+  .patient-edit-appointment-page .edit-section-heading h2 {
+    font-size: 14px;
+  }
+
+  .patient-edit-appointment-page .edit-section-heading p {
+    font-size: 9px;
+  }
+
+  .patient-edit-appointment-page .edit-image-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .patient-edit-appointment-page .edit-image-preview {
+    width: 90px;
+    height: 90px;
+  }
+
+  .patient-edit-appointment-page .edit-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-edit-appointment-page .edit-payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-edit-appointment-page .edit-form-actions {
+    padding: 17px 15px;
+  }
+
+  .patient-edit-appointment-page .edit-appointment-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .patient-edit-appointment-page .edit-cancel-button,
+  .patient-edit-appointment-page .edit-save-button {
+    width: 100%;
+  }
+
+  .patient-edit-appointment-page .patient-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 0;
+  }
+
+  .patient-edit-appointment-page .patient-footer > p {
+    text-align: left;
+  }
+
+  .patient-edit-appointment-page .patient-footer > span {
+    text-align: left;
+  }
+}

@@ -1,0 +1,1401 @@
+
+/* ==========================================
+   MEDICONNECT - PATIENT DOCTOR DETAILS
+   Light Mustard Workspace Design
+========================================== */
+
+.patient-doctor-details-page {
+  --pdd-color: #b99a3e;
+  --pdd-dark: #987b2d;
+  --pdd-light: #faf5e6;
+  --pdd-soft: #fdfaf2;
+  --pdd-border: #eee6d1;
+  --pdd-text: #263548;
+  --pdd-muted: #8290a3;
+
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  background: #f4f7fb;
+  color: var(--pdd-text);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.patient-doctor-details-page *,
+.patient-doctor-details-page *::before,
+.patient-doctor-details-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.patient-doctor-details-page .patient-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e8edf4;
+  padding: 25px 17px 17px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.patient-doctor-details-page .patient-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px;
+  text-decoration: none;
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.patient-doctor-details-page .patient-brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--pdd-color);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 13px rgba(185, 154, 62, 0.22);
+}
+
+.patient-doctor-details-page .patient-brand-text h2 {
+  color: #263548;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 5px;
+}
+
+.patient-doctor-details-page .patient-brand-text span {
+  color: #8290a3;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.patient-doctor-details-page .patient-sidebar-label {
+  padding: 0 11px;
+  margin-bottom: 11px;
+  color: #a0aabb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  flex-shrink: 0;
+}
+
+.patient-doctor-details-page .patient-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 8px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: 5px 0;
+}
+
+.patient-doctor-details-page .patient-side-link {
+  min-height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 9px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  flex-shrink: 0;
+}
+
+.patient-doctor-details-page .patient-side-link svg {
+  flex-shrink: 0;
+  color: #8290a3;
+  transition: 0.25s ease;
+}
+
+.patient-doctor-details-page .patient-side-link:hover {
+  background: var(--pdd-soft);
+  color: var(--pdd-dark);
+}
+
+.patient-doctor-details-page .patient-side-link:hover svg {
+  color: var(--pdd-dark);
+}
+
+.patient-doctor-details-page .patient-side-link.active {
+  background: var(--pdd-light);
+  color: var(--pdd-dark);
+  font-weight: 700;
+}
+
+.patient-doctor-details-page .patient-side-link.active svg {
+  color: var(--pdd-dark);
+}
+
+/* Sidebar Bottom */
+
+.patient-doctor-details-page .patient-sidebar-bottom {
+  padding: 13px 5px 0;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.patient-doctor-details-page .patient-logout {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  margin-bottom: 13px;
+  color: #718096;
+  background: #f8fafd;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.patient-doctor-details-page .patient-logout:hover {
+  color: #e45d68;
+  background: #fff1f1;
+  border-color: #f7d5d8;
+}
+
+.patient-doctor-details-page .patient-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.patient-doctor-details-page .patient-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8290a3;
+  font-size: 10px;
+}
+
+.patient-doctor-details-page .patient-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20b486;
+  box-shadow: 0 0 0 4px #e6f8f1;
+}
+
+.patient-doctor-details-page .patient-sidebar-bottom > p {
+  color: #a0aabb;
+  font-size: 9px;
+  margin: 11px 0 0;
+}
+
+/* ==========================================
+   MAIN & TOPBAR
+========================================== */
+
+.patient-doctor-details-page .patient-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  width: calc(100% - 260px);
+  max-width: none;
+  padding: 0 38px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.patient-doctor-details-page .patient-topbar {
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.patient-doctor-details-page .patient-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aabb;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.patient-doctor-details-page .patient-breadcrumb a {
+  color: #8290a3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.patient-doctor-details-page .patient-breadcrumb a:hover {
+  color: var(--pdd-dark);
+}
+
+.patient-doctor-details-page .patient-breadcrumb span {
+  color: var(--pdd-dark);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.patient-doctor-details-page .patient-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.patient-doctor-details-page .patient-topbar-actions > span {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.patient-doctor-details-page .patient-topbar-avatar {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--pdd-light);
+  color: var(--pdd-dark);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.patient-doctor-details-page .patient-content {
+  width: 100%;
+  flex: 1;
+  padding: 32px 0 38px;
+  min-width: 0;
+}
+
+.pdd-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Back Link */
+
+.pdd-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pdd-dark);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 23px;
+  transition: 0.25s;
+}
+
+.pdd-back-link:hover {
+  gap: 12px;
+}
+
+/* ==========================================
+   DOCTOR PROFILE
+========================================== */
+
+.pdd-profile-card {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 30px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-left: 4px solid var(--pdd-color);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(40, 65, 100, 0.035);
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.pdd-profile-image {
+  height: 310px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fdfbf6;
+  border: 1px solid #f0eadb;
+  border-radius: 11px;
+}
+
+.pdd-profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.pdd-profile-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pdd-dark);
+  background: var(--pdd-light);
+}
+
+.pdd-profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.pdd-eyebrow {
+  color: var(--pdd-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 10px;
+}
+
+.pdd-profile-info h1 {
+  color: #263548;
+  font-size: 28px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.pdd-specialty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pdd-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pdd-profile-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.pdd-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pdd-profile-rating strong {
+  color: #263548;
+  font-size: 14px;
+}
+
+.pdd-profile-rating small {
+  color: #91a2a8;
+  font-weight: 400;
+}
+
+.pdd-quick-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-bottom: 21px;
+}
+
+.pdd-quick-details > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  background: var(--pdd-soft);
+  border: 1px solid #f0eadb;
+  color: #526176;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pdd-quick-details svg {
+  color: var(--pdd-dark);
+}
+
+.pdd-clinics-btn {
+  min-height: 43px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--pdd-color);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  transition: 0.25s;
+  box-shadow: 0 4px 12px rgba(185, 154, 62, 0.16);
+}
+
+.pdd-clinics-btn:hover {
+  background: var(--pdd-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   INFORMATION
+========================================== */
+
+.pdd-information-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 19px;
+  margin-bottom: 30px;
+  min-width: 0;
+}
+
+.pdd-info-card {
+  min-width: 0;
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  box-shadow: 0 4px 16px rgba(40, 65, 100, 0.035);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.pdd-info-card:hover {
+  border-color: var(--pdd-border);
+  box-shadow: 0 7px 22px rgba(40, 65, 100, 0.05);
+}
+
+.pdd-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.pdd-heading-icon {
+  width: 41px;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--pdd-light);
+  color: var(--pdd-dark);
+}
+
+.pdd-card-heading h2 {
+  color: #263548;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.pdd-about-text,
+.pdd-department-description p {
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.pdd-department-description {
+  padding-top: 17px;
+  margin-top: 18px;
+  border-top: 1px solid #edf0f4;
+}
+
+.pdd-department-description h3 {
+  color: #263548;
+  font-size: 12px;
+  margin: 0 0 9px;
+}
+
+.pdd-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.pdd-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pdd-contact-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--pdd-soft);
+  color: var(--pdd-dark);
+  border: 1px solid #f0eadb;
+  border-radius: 9px;
+}
+
+.pdd-contact-item > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pdd-contact-item span {
+  color: #91a2a8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pdd-contact-item strong {
+  color: #263548;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   REVIEWS SECTION
+========================================== */
+
+.pdd-reviews-section {
+  margin-bottom: 15px;
+  min-width: 0;
+}
+
+.pdd-reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.pdd-reviews-heading > div:first-child > span {
+  display: block;
+  color: var(--pdd-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 7px;
+}
+
+.pdd-reviews-heading h2 {
+  color: #263548;
+  font-size: 21px;
+  margin: 0;
+}
+
+.pdd-reviews-heading p {
+  color: #8290a3;
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.pdd-reviews-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--pdd-light);
+  color: var(--pdd-dark);
+  border: 1px solid var(--pdd-border);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pdd-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pdd-review-card {
+  min-width: 0;
+  padding: 19px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(40, 65, 100, 0.035);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.pdd-review-card:hover {
+  border-color: var(--pdd-border);
+  box-shadow: 0 6px 18px rgba(40, 65, 100, 0.05);
+}
+
+.pdd-review-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.pdd-review-patient {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.pdd-review-patient img,
+.pdd-review-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--pdd-light);
+}
+
+.pdd-review-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pdd-dark);
+}
+
+.pdd-review-patient h3 {
+  color: #263548;
+  font-size: 12px;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.pdd-review-patient span {
+  display: block;
+  color: #91a2a8;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.pdd-review-rating {
+  flex-shrink: 0;
+}
+
+.pdd-review-comment {
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* No Reviews */
+
+.pdd-no-reviews {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  color: var(--pdd-dark);
+  box-shadow: 0 4px 16px rgba(40, 65, 100, 0.035);
+}
+
+.pdd-no-reviews h3 {
+  color: #263548;
+  font-size: 16px;
+  margin: 13px 0 7px;
+}
+
+.pdd-no-reviews p {
+  color: #8290a3;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* ==========================================
+   LOADING AND ERROR
+========================================== */
+
+.pdd-message {
+  min-height: 300px;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  color: #8290a3;
+  box-shadow: 0 4px 16px rgba(40, 65, 100, 0.035);
+}
+
+.pdd-message h3 {
+  color: #263548;
+  font-size: 17px;
+  margin: 15px 0 8px;
+}
+
+.pdd-message p {
+  max-width: 500px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pdd-spinner {
+  width: 43px;
+  height: 43px;
+  border: 4px solid #f0eadb;
+  border-top-color: var(--pdd-color);
+  border-radius: 50%;
+  animation: pdd-spin 0.8s linear infinite;
+}
+
+@keyframes pdd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pdd-error h3 {
+  color: #c45c5c;
+}
+
+.pdd-error button {
+  min-height: 41px;
+  margin-top: 18px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--pdd-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pdd-error button:hover {
+  background: var(--pdd-dark);
+}
+
+/* ==========================================
+   ADD REVIEW FORM
+========================================== */
+
+.pdd-review-form {
+  width: 100%;
+  padding: 23px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-left: 4px solid var(--pdd-color);
+  border-radius: 13px;
+  box-shadow: 0 4px 16px rgba(40, 65, 100, 0.035);
+}
+
+.pdd-review-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 21px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.pdd-review-form-heading h3 {
+  color: #263548;
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.pdd-review-form-heading p {
+  color: #8290a3;
+  font-size: 11px;
+  margin: 0;
+}
+
+.pdd-rating-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 19px;
+}
+
+.pdd-rating-picker label,
+.pdd-review-input-group label {
+  color: #526176;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pdd-rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pdd-rating-stars button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.pdd-rating-stars button:hover {
+  transform: scale(1.12);
+}
+
+.pdd-rating-stars button:focus {
+  outline: none;
+}
+
+.pdd-rating-hint {
+  color: #91a2a8;
+  font-size: 10px;
+}
+
+.pdd-review-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.pdd-review-input-group textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 13px 15px;
+  resize: vertical;
+  background: #f8fafd;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  color: #263548;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pdd-review-input-group textarea::placeholder {
+  color: #a0aabb;
+}
+
+.pdd-review-input-group textarea:focus {
+  border-color: var(--pdd-color);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(185, 154, 62, 0.12);
+}
+
+.pdd-submit-review-btn {
+  min-height: 43px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--pdd-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.pdd-submit-review-btn:hover:not(:disabled) {
+  background: var(--pdd-dark);
+  transform: translateY(-1px);
+}
+
+.pdd-submit-review-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Feedback */
+
+.pdd-review-feedback {
+  padding: 11px 13px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pdd-review-feedback.error {
+  color: #a94442;
+  background: #fff1f1;
+  border: 1px solid #f2caca;
+}
+
+.pdd-review-feedback.success {
+  color: #237a60;
+  background: #eaf8f1;
+  border: 1px solid #ccebdc;
+}
+
+/* ==========================================
+   MY REVIEW - EDIT / DELETE
+========================================== */
+
+.pdd-my-review {
+  border: 1px solid rgba(185, 154, 62, 0.55);
+  position: relative;
+}
+
+.pdd-you-badge {
+  display: inline-block !important;
+  width: fit-content;
+  margin-top: 6px !important;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: var(--pdd-light);
+  color: var(--pdd-dark) !important;
+  font-size: 9px !important;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pdd-my-review-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 17px;
+  margin: 18px 0;
+  border-radius: 10px;
+  background: var(--pdd-light);
+  border: 1px solid var(--pdd-border);
+  color: var(--pdd-dark);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.pdd-my-review-notice svg {
+  flex-shrink: 0;
+}
+
+.pdd-action-feedback {
+  margin: 15px 0;
+}
+
+.pdd-review-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.pdd-review-actions button {
+  min-width: 105px;
+  min-height: 37px;
+  padding: 9px 14px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pdd-review-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pdd-edit-review-btn,
+.pdd-save-review-btn {
+  background: var(--pdd-color);
+  color: #ffffff;
+}
+
+.pdd-edit-review-btn:hover:not(:disabled),
+.pdd-save-review-btn:hover:not(:disabled) {
+  background: var(--pdd-dark);
+}
+
+.pdd-delete-review-btn {
+  background: #fff1f1;
+  color: #d64545;
+  border: 1px solid #f3cccc !important;
+}
+
+.pdd-delete-review-btn:hover:not(:disabled) {
+  background: #d64545;
+  color: #ffffff;
+}
+
+.pdd-edit-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f4;
+}
+
+.pdd-edit-review-form > label {
+  color: #526176;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pdd-edit-review-form textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  outline: none;
+  resize: vertical;
+  background: #f8fafd;
+  color: #263548;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.pdd-edit-review-form textarea:focus {
+  border-color: var(--pdd-color);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(185, 154, 62, 0.1);
+}
+
+.pdd-cancel-edit-btn {
+  background: #edf1f5;
+  color: #526176;
+}
+
+.pdd-cancel-edit-btn:hover:not(:disabled) {
+  background: #dce3eb;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.patient-doctor-details-page .patient-footer {
+  min-height: 75px;
+  flex-shrink: 0;
+  margin-top: 0;
+  border-top: 1px solid #e8edf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.patient-doctor-details-page .patient-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pdd-color);
+}
+
+.patient-doctor-details-page .patient-footer-brand strong {
+  color: #526176;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.patient-doctor-details-page .patient-footer > p {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: center;
+  margin: 0;
+}
+
+.patient-doctor-details-page .patient-footer > span {
+  color: #9aa6b7;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* ==========================================
+   FOCUS
+========================================== */
+
+.patient-doctor-details-page a:focus,
+.patient-doctor-details-page button:focus {
+  outline: none;
+}
+
+.patient-doctor-details-page a:focus-visible,
+.patient-doctor-details-page button:focus-visible,
+.patient-doctor-details-page textarea:focus-visible {
+  outline: 2px solid var(--pdd-color);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+  .patient-doctor-details-page .patient-sidebar {
+    width: 230px;
+  }
+
+  .patient-doctor-details-page .patient-main {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    padding: 0 23px;
+  }
+
+  .pdd-profile-card {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 23px;
+    padding: 21px;
+  }
+
+  .pdd-profile-image {
+    height: 285px;
+  }
+
+  .pdd-info-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 950px) {
+  .pdd-profile-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .pdd-profile-image {
+    height: 260px;
+  }
+
+  .pdd-information-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pdd-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   TABLET & MOBILE
+========================================== */
+
+@media (max-width: 760px) {
+  .patient-doctor-details-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .patient-doctor-details-page .patient-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px 13px;
+    border-right: none;
+    border-bottom: 1px solid #e8edf4;
+    overflow: hidden;
+  }
+
+  .patient-doctor-details-page .patient-brand {
+    margin-bottom: 15px;
+  }
+
+  .patient-doctor-details-page .patient-sidebar-label {
+    display: none;
+  }
+
+  .patient-doctor-details-page .patient-sidebar-nav {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding-bottom: 3px;
+  }
+
+  .patient-doctor-details-page .patient-side-link {
+    min-height: 39px;
+    padding: 0 12px;
+    white-space: nowrap;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .patient-doctor-details-page .patient-sidebar-bottom {
+    display: none;
+  }
+
+  .patient-doctor-details-page .patient-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .patient-doctor-details-page .patient-topbar {
+    height: 65px;
+  }
+
+  .patient-doctor-details-page .patient-content {
+    padding: 25px 0;
+  }
+
+  .pdd-profile-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .pdd-profile-image {
+    height: 260px;
+  }
+
+  .pdd-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-doctor-details-page .patient-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+  .patient-doctor-details-page .patient-main {
+    padding: 0 13px;
+  }
+
+  .patient-doctor-details-page .patient-breadcrumb {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .patient-doctor-details-page .patient-topbar-actions > span {
+    display: none;
+  }
+
+  .pdd-profile-card {
+    padding: 16px;
+  }
+
+  .pdd-profile-image {
+    height: 230px;
+  }
+
+  .pdd-profile-info h1 {
+    font-size: 21px;
+  }
+
+  .pdd-clinics-btn {
+    width: 100%;
+    font-size: 10px;
+  }
+
+  .pdd-info-card {
+    padding: 17px;
+  }
+
+  .pdd-reviews-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pdd-review-top {
+    flex-direction: column;
+  }
+
+  .pdd-review-form {
+    padding: 17px;
+  }
+
+  .pdd-submit-review-btn {
+    width: 100%;
+  }
+
+  .pdd-review-actions {
+    gap: 8px;
+  }
+
+  .pdd-review-actions button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pdd-my-review-notice {
+    align-items: flex-start;
+    font-size: 11px;
+  }
+
+  .patient-doctor-details-page .patient-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 0;
+  }
+
+  .patient-doctor-details-page .patient-footer > p {
+    text-align: left;
+  }
+
+  .patient-doctor-details-page .patient-footer > span {
+    text-align: left;
+  }
+}
